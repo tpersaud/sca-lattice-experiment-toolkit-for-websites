@@ -1,0 +1,280 @@
+# Vanilla Business Workflow
+
+Web application with stage gates, QA requirements, and production readiness.
+
+---
+
+## Applies When
+
+- Building internal or external business applications
+- Need formal stage progression
+- Have QA/compliance requirements
+- Production reliability matters
+
+## Loads
+
+```yaml
+base:
+  - general/core/*           # Universal invariants
+  - discipline/web-ui/*      # Web fundamentals
+
+stage-specific:
+  - general/stage/{current}/* # Requirements for current stage
+
+tooling:
+  - tooling/linting/*        # Code quality
+  - tooling/bundlers/*       # Build tools
+```
+
+---
+
+## Stage Progression
+
+```
+00-sandbox → 01-mvp → 02-alpha → 03-beta → 04-prod → 05-legacy
+     │                                                    │
+     └──────────────── 06-migration ──────────────────────┘
+```
+
+### Stage Gate Reviews
+
+Before advancing to next stage:
+
+1. **Self-Assessment** — Complete stage checklist
+2. **Peer Review** — Another developer verifies
+3. **Stakeholder Sign-off** — Product/business approval
+4. **Documentation** — Update project status
+
+---
+
+## By Stage
+
+### Sandbox (Level 0)
+
+**Purpose:** Learning, experimentation
+
+**Process:**
+- No formal process
+- No reviews required
+- Disposable code
+
+**Exit Criteria:**
+- [ ] Learned what you needed
+- [ ] Ready to start proper project
+
+---
+
+### MVP (Level 1)
+
+**Purpose:** Prove core value proposition
+
+**Process:**
+```markdown
+1. Define scope (1 page max)
+2. Build core feature
+3. Demo to stakeholders
+4. Gather feedback
+```
+
+**Checklist:**
+- [ ] Core user flow works
+- [ ] Basic security (no obvious holes)
+- [ ] Can be demonstrated
+- [ ] Stakeholder approval
+
+**Exit Criteria:**
+- [ ] Value proposition validated
+- [ ] Green light to continue
+
+---
+
+### Alpha (Level 2)
+
+**Purpose:** Internal testing, stabilization
+
+**Process:**
+```markdown
+1. Team uses product daily (dogfooding)
+2. Bug tracking active
+3. Weekly bug triage
+4. Iterate based on feedback
+```
+
+**Checklist:**
+- [ ] All MVP features complete
+- [ ] Error handling improved
+- [ ] Authorization working
+- [ ] Security logging enabled
+- [ ] Unit test coverage 70%+
+
+**Exit Criteria:**
+- [ ] No critical bugs for 1 week
+- [ ] Team confident in stability
+
+---
+
+### Beta (Level 3)
+
+**Purpose:** External validation, polish
+
+**Process:**
+```markdown
+1. Recruit beta users
+2. Collect feedback weekly
+3. Track NPS and satisfaction
+4. Fix issues rapidly
+```
+
+**Checklist:**
+- [ ] Feature complete
+- [ ] E2E tests for user journeys
+- [ ] Cross-browser tested
+- [ ] Performance acceptable
+- [ ] Rate limiting enabled
+- [ ] Security headers configured
+- [ ] Monitoring in place
+- [ ] Basic alerting configured
+
+**Exit Criteria:**
+- [ ] No critical bugs for 2 weeks
+- [ ] User satisfaction meets threshold
+- [ ] Performance targets met
+
+---
+
+### Production (Level 4)
+
+**Purpose:** Serve all users reliably
+
+**Process:**
+```markdown
+1. Final security audit
+2. Load testing (2x expected)
+3. Disaster recovery drill
+4. Launch communication
+5. Monitor closely post-launch
+```
+
+**Checklist:**
+- [ ] Security audit passed
+- [ ] Penetration test passed (if required)
+- [ ] Load tested at 2x capacity
+- [ ] Disaster recovery tested
+- [ ] Full observability (logs, metrics, traces)
+- [ ] Alerting with runbooks
+- [ ] On-call rotation established
+- [ ] Documentation complete
+
+**Exit Criteria:**
+- [ ] SLOs being met
+- [ ] Operations stable
+- [ ] Team confident
+
+---
+
+## QA Integration
+
+### Test Requirements by Stage
+
+| Stage | Unit | Integration | E2E | Performance | Security |
+|-------|------|-------------|-----|-------------|----------|
+| MVP | Smoke | Critical path | - | - | Basic |
+| Alpha | 70%+ | All paths | - | - | Auth/AuthZ |
+| Beta | 80%+ | All paths | User journeys | Basic | Headers, rate limiting |
+| Prod | 85%+ | All paths | Full suite | Load test | Full audit |
+
+### QA Sign-off
+
+Each stage advancement requires QA verification:
+
+```markdown
+## QA Sign-off: [Project] → [Next Stage]
+
+**Date:** [Date]
+**QA Lead:** [Name]
+
+### Verification
+- [ ] All tests passing
+- [ ] Coverage targets met
+- [ ] Manual testing complete
+- [ ] No blocking issues
+
+### Known Issues
+- [List any accepted issues]
+
+### Recommendation
+- [ ] Approved for [Next Stage]
+- [ ] Not approved: [Reason]
+
+**Signature:** _______________
+```
+
+---
+
+## Compliance Considerations
+
+### Data Handling
+
+- [ ] PII identified and protected
+- [ ] Data retention policy defined
+- [ ] User consent mechanisms
+- [ ] Data export capability
+
+### Accessibility
+
+- [ ] WCAG 2.1 AA compliance
+- [ ] Keyboard navigation
+- [ ] Screen reader tested
+- [ ] Color contrast verified
+
+### Regulatory (If Applicable)
+
+- [ ] GDPR compliance
+- [ ] SOC 2 requirements
+- [ ] Industry-specific regulations
+
+---
+
+## Deployment Pipeline
+
+```yaml
+# CI/CD stages aligned with workflow
+stages:
+  - lint
+  - test
+  - build
+  - security-scan
+  - deploy-staging
+  - smoke-tests
+  - manual-qa        # Gate for beta/prod
+  - deploy-production
+  - post-deploy-verify
+```
+
+### Environment Mapping
+
+| Stage | Environment | Deploy Method |
+|-------|-------------|---------------|
+| MVP | Dev/Staging | Auto |
+| Alpha | Staging | Auto |
+| Beta | Staging | Auto |
+| Prod | Production | Manual approval |
+
+---
+
+## Documentation Requirements
+
+| Stage | Required Docs |
+|-------|---------------|
+| MVP | 1-page scope |
+| Alpha | Technical overview |
+| Beta | User guide, API docs |
+| Prod | Full docs, runbooks, architecture |
+
+---
+
+## See Also
+
+- `vanilla-internal.md` — Simpler workflow without stage gates
+- `vanilla-public.md` — Public-facing without full business process
+- `../general/stage/` — Stage gate details

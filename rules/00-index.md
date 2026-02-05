@@ -21,7 +21,8 @@ docs/rules/
 ├─ 00-index.md          ← You are here
 ├─ general/             ← Shared knowledge (all disciplines use)
 │  ├─ core/                Universal invariants
-│  └─ git/                 Version control + CI/CD
+│  ├─ git/                 Version control + CI/CD
+│  └─ stage/               Production readiness gates
 ├─ discipline/          ← Platform-specific
 │  └─ web-ui/              Browser front-end
 ├─ lang/                ← Language deep dives (cross-cutting)
@@ -30,10 +31,12 @@ docs/rules/
 │  ├─ css/                 Styling patterns
 │  └─ html/                Markup patterns
 ├─ tooling/             ← Dev tools (linting, bundlers, testing)
-│  └─ linting/             ESLint, Prettier, Stylelint
+│  ├─ linting/             ESLint, Prettier, Stylelint
+│  └─ bundlers/            Vite, Webpack, esbuild, etc.
 └─ workflows/           ← Entry points (compose all sections)
    ├─ vanilla-internal.md
-   └─ vanilla-public.md
+   ├─ vanilla-public.md
+   └─ vanilla-business.md
 ```
 
 Each folder has a **README.md** explaining its purpose and contents.
@@ -50,11 +53,11 @@ Each folder has a **README.md** explaining its purpose and contents.
 
 ## Quick Reference
 
-| I'm building...       | Start with workflow            | Loads                                    |
-| --------------------- | ------------------------------ | ---------------------------------------- |
-| Internal vanilla site | `vanilla-internal.md`          | `general/core/*` + `discipline/web-ui/*` |
-| Public vanilla site   | `vanilla-public.md`            | + SEO + stricter security                |
-| Business app          | `vanilla-business.md` (iter 5) | + stage gates + QA                       |
+| I'm building...       | Start with workflow   | Loads                                    |
+| --------------------- | --------------------- | ---------------------------------------- |
+| Internal vanilla site | `vanilla-internal.md` | `general/core/*` + `discipline/web-ui/*` |
+| Public vanilla site   | `vanilla-public.md`   | + SEO + stricter security                |
+| Business app          | `vanilla-business.md` | + stage gates + QA                       |
 
 ---
 
@@ -64,7 +67,7 @@ Each folder has a **README.md** explaining its purpose and contents.
 - **Iteration 2:** ✅ Core invariants (architecture, error model, security, observability)
 - **Iteration 3:** ✅ Language deep dives + folder READMEs
 - **Iteration 4:** ✅ Git workflows + CI/CD + linting/formatting
-- **Iteration 5:** Build tools + business workflows
+- **Iteration 5:** ✅ Build tools + stage gates + business workflow
 - **Iteration 6:** CS fundamentals (architecture, algorithms)
 - **Iteration 7:** Testing strategies
 - **Iteration 8:** i18n

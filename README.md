@@ -17,7 +17,9 @@ docs/
 ├── rules/                    ← Structured lattice
 │   ├── 00-index.md              Router (start here)
 │   ├── general/                 Shared knowledge
-│   │   └── core/                Universal invariants
+│   │   ├── core/                Universal invariants
+│   │   ├── git/                 Version control + CI/CD
+│   │   └── stage/               Production readiness gates
 │   ├── discipline/              Platform-specific
 │   │   └── web-ui/              Browser front-end
 │   ├── lang/                    Language deep dives
@@ -25,6 +27,9 @@ docs/
 │   │   ├── typescript/          Type system
 │   │   ├── css/                 Styling patterns
 │   │   └── html/                Markup patterns
+│   ├── tooling/                 Dev tools
+│   │   ├── linting/             ESLint, Prettier, Stylelint
+│   │   └── bundlers/            Vite, Webpack, esbuild
 │   └── workflows/               Entry points
 │
 ├── rules/                    ← LEGACY: Flat files (being migrated)
@@ -44,11 +49,11 @@ Each folder has a **README.md** explaining its purpose.
 
 ## Quick Start
 
-| I'm building...       | Start with                                    |
-| --------------------- | --------------------------------------------- |
-| Internal vanilla site | `rules/workflows/vanilla-internal.md`         |
-| Public vanilla site   | `rules/workflows/vanilla-public.md`           |
-| Business app          | `vanilla-business.md` (coming in Iteration 5) |
+| I'm building...       | Start with                            |
+| --------------------- | ------------------------------------- |
+| Internal vanilla site | `rules/workflows/vanilla-internal.md` |
+| Public vanilla site   | `rules/workflows/vanilla-public.md`   |
+| Business app          | `rules/workflows/vanilla-business.md` |
 
 ## Roadmap
 
@@ -58,7 +63,7 @@ This toolkit is being restructured across 10 iterations:
 - **Iteration 2** ✅ Core invariants (architecture, error model, security, observability)
 - **Iteration 3** ✅ Language deep dives + folder READMEs
 - **Iteration 4** ✅ Git workflows + CI/CD + linting/formatting
-- **Iteration 5** Build tools + business workflows
+- **Iteration 5** ✅ Build tools + stage gates + business workflow
 - **Iteration 6** CS fundamentals
 - **Iteration 7** Testing strategies
 - **Iteration 8** Internationalization
