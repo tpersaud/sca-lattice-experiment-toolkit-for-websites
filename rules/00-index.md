@@ -22,7 +22,9 @@ docs/rules/
 ├─ general/             ← Shared knowledge (all disciplines use)
 │  ├─ core/                Universal invariants
 │  ├─ git/                 Version control + CI/CD
-│  └─ stage/               Production readiness gates
+│  ├─ stage/               Production readiness gates
+│  ├─ patterns/            Design patterns (GoF)
+│  └─ cs/                  CS fundamentals
 ├─ discipline/          ← Platform-specific
 │  └─ web-ui/              Browser front-end
 ├─ lang/                ← Language deep dives (cross-cutting)
@@ -68,7 +70,7 @@ Each folder has a **README.md** explaining its purpose and contents.
 - **Iteration 3:** ✅ Language deep dives + folder READMEs
 - **Iteration 4:** ✅ Git workflows + CI/CD + linting/formatting
 - **Iteration 5:** ✅ Build tools + stage gates + business workflow
-- **Iteration 6:** CS fundamentals (architecture, algorithms)
+- **Iteration 6:** ✅ Design patterns + CS fundamentals
 - **Iteration 7:** Testing strategies
 - **Iteration 8:** i18n
 - **Iteration 9:** SQL deep dive
