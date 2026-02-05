@@ -2,25 +2,66 @@
 
 A curated collection of rules and workflows for AI-assisted website development. Designed to work across multiple AI coding tools including Windsurf, GitHub Copilot, Claude Code, and BMAD.
 
-## Purpose
+## Precedence
 
-This toolkit provides a standardized set of:
-- **Rules** — Coding standards, accessibility guidelines, security practices, and more
-- **Workflows** — Step-by-step processes for common development tasks
+**Project rules win.** This toolkit fills gaps and provides defaults.
 
-## Contents
+1. **Project-level** (`.windsurf/rules/`, inline comments) — highest priority
+2. **Workspace-level** (shared team configs)
+3. **Toolkit-level** (this `docs/` folder) — defaults
 
-### Rules (22 files)
-Guidelines covering accessibility, CSS architecture, documentation, error handling, forms, Git, image optimization, JavaScript modules, legal compliance, monitoring, performance, responsive design, security, SEO, and testing.
+## Structure
 
-### Workflows (5 files)
-Processes for agentic workflows, code review, deployment, and Git operations.
+```
+docs/
+├── rules/                    ← NEW: Structured lattice
+│   ├── 00-index.md              Router (start here)
+│   ├── general/                 Shared knowledge
+│   │   └── core/                Universal invariants
+│   ├── discipline/              Platform-specific
+│   │   └── web-ui/              Browser front-end
+│   └── workflows/               Entry points
+│       └── vanilla-internal.md  Composes rules for vanilla sites
+│
+├── rules/                    ← LEGACY: Flat files (being migrated)
+│   └── [22 files]
+│
+└── workflows/                ← LEGACY: Existing workflows
+    └── [5 files]
+```
 
-## Usage
+## How to Use
 
-1. Copy this `docs/` folder into your project
-2. Copy contents to your IDE's configuration folder (e.g., `.windsurf/`, `.cursor/`, etc.)
-3. The AI assistant will use these rules/workflows to guide code generation
+1. **Pick a workflow** (e.g., `rules/workflows/vanilla-internal.md`)
+2. **Follow linked rules** — workflow specifies which files apply
+3. **Override as needed** — project-level rules take precedence
+
+## Quick Start
+
+| I'm building...       | Start with                                    |
+| --------------------- | --------------------------------------------- |
+| Internal vanilla site | `rules/workflows/vanilla-internal.md`         |
+| Public vanilla site   | `vanilla-public.md` (coming in Iteration 2)   |
+| Business app          | `vanilla-business.md` (coming in Iteration 3) |
+
+## Roadmap
+
+This toolkit is being restructured across 10 iterations:
+
+- **Iteration 1** ✅ Foundation + Web-UI core
+- **Iteration 2** Security baseline, observability
+- **Iteration 3** Stage gates (MVP/beta/prod)
+- **Iteration 4** Git workflows, CI/CD
+- **Iteration 5** Business workflows
+- **Iteration 6** CS fundamentals
+- **Iteration 7** Testing strategies
+- **Iteration 8** Internationalization
+- **Iteration 9** Language deep dives (JS, TS, CSS, HTML, SQL)
+- **Iteration 10** Platform disciplines (API, mobile, desktop)
+
+## Legacy Files
+
+The flat `rules/*.md` files are being consolidated into the new structure. They remain available during migration but will be deprecated.
 
 ## License
 
