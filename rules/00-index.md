@@ -20,7 +20,8 @@ How to read and use this documentation lattice.
 docs/rules/
 ├─ 00-index.md          ← You are here
 ├─ general/             ← Shared knowledge (all disciplines use)
-│  └─ core/                Universal invariants
+│  ├─ core/                Universal invariants
+│  └─ git/                 Version control + CI/CD
 ├─ discipline/          ← Platform-specific
 │  └─ web-ui/              Browser front-end
 ├─ lang/                ← Language deep dives (cross-cutting)
@@ -28,7 +29,9 @@ docs/rules/
 │  ├─ typescript/          Type system (extends JS)
 │  ├─ css/                 Styling patterns
 │  └─ html/                Markup patterns
-└─ workflows/           ← Entry points (compose general + discipline + lang)
+├─ tooling/             ← Dev tools (linting, bundlers, testing)
+│  └─ linting/             ESLint, Prettier, Stylelint
+└─ workflows/           ← Entry points (compose all sections)
    ├─ vanilla-internal.md
    └─ vanilla-public.md
 ```
@@ -60,8 +63,8 @@ Each folder has a **README.md** explaining its purpose and contents.
 - **Iteration 1:** ✅ Foundation + Web-UI core
 - **Iteration 2:** ✅ Core invariants (architecture, error model, security, observability)
 - **Iteration 3:** ✅ Language deep dives + folder READMEs
-- **Iteration 4:** Git workflows, CI/CD
-- **Iteration 5:** Business workflows + stage gates
+- **Iteration 4:** ✅ Git workflows + CI/CD + linting/formatting
+- **Iteration 5:** Build tools + business workflows
 - **Iteration 6:** CS fundamentals (architecture, algorithms)
 - **Iteration 7:** Testing strategies
 - **Iteration 8:** i18n

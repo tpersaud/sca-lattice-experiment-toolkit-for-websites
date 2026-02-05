@@ -57,8 +57,8 @@ This toolkit is being restructured across 10 iterations:
 - **Iteration 1** ✅ Foundation + Web-UI core
 - **Iteration 2** ✅ Core invariants (architecture, error model, security, observability)
 - **Iteration 3** ✅ Language deep dives + folder READMEs
-- **Iteration 4** Git workflows, CI/CD
-- **Iteration 5** Business workflows + stage gates
+- **Iteration 4** ✅ Git workflows + CI/CD + linting/formatting
+- **Iteration 5** Build tools + business workflows
 - **Iteration 6** CS fundamentals
 - **Iteration 7** Testing strategies
 - **Iteration 8** Internationalization
