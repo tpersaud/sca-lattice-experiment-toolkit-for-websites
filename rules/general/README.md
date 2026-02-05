@@ -47,9 +47,18 @@ Internationalization patterns:
 | `rtl.md`          | Right-to-left layout support           |
 | `frameworks.md`   | react-intl, vue-i18n, next-intl, etc.  |
 
-## Future Additions
+### testing/
 
-- `general/testing/` — Testing strategies (Iteration 10)
+Testing strategies and patterns:
+
+| File              | Purpose                              |
+| ----------------- | ------------------------------------ |
+| `README.md`       | Test pyramid, TDD vs BDD, philosophy |
+| `unit.md`         | Unit testing with AAA pattern        |
+| `integration.md`  | API and service testing              |
+| `e2e.md`          | End-to-end testing with BDD style    |
+| `mocking.md`      | Mocks, stubs, spies, MSW             |
+| `organization.md` | File structure, naming, coverage     |
 
 ## See Also
 
