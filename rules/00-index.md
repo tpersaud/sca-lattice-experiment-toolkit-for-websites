@@ -24,7 +24,8 @@ docs/rules/
 │  ├─ git/                 Version control + CI/CD
 │  ├─ stage/               Production readiness gates
 │  ├─ patterns/            Design patterns (GoF)
-│  └─ cs/                  CS fundamentals
+│  ├─ cs/                  CS fundamentals
+│  └─ i18n/                Internationalization
 ├─ discipline/          ← Platform-specific
 │  ├─ web-ui/              Browser front-end
 │  ├─ api/                 REST/GraphQL APIs
@@ -76,5 +77,5 @@ Each folder has a **README.md** explaining its purpose and contents.
 - **Iteration 6:** ✅ Design patterns + CS fundamentals
 - **Iteration 7:** ✅ CSS deep dive (flexbox, grid, Tailwind, CSS-in-JS)
 - **Iteration 8:** ✅ Platform disciplines (API, mobile, desktop)
-- **Iteration 9:** Internationalization (i18n)
+- **Iteration 9:** ✅ Internationalization (i18n)
 - **Iteration 10:** Testing strategies
