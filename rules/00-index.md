@@ -26,7 +26,8 @@ docs/rules/
 │  ├─ patterns/            Design patterns (GoF)
 │  ├─ cs/                  CS fundamentals
 │  ├─ i18n/                Internationalization
-│  └─ testing/             Testing strategies
+│  ├─ testing/             Testing strategies
+│  └─ compliance/          Legal & regulatory
 ├─ discipline/          ← Platform-specific
 │  ├─ web-ui/              Browser front-end
 │  ├─ api/                 REST/GraphQL APIs

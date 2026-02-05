@@ -17,7 +17,9 @@ general/
 ├── stage/          ← Production readiness gates
 ├── patterns/       ← Design patterns (GoF)
 ├── cs/             ← CS fundamentals
-└── i18n/           ← Internationalization
+├── i18n/           ← Internationalization
+├── testing/        ← Testing strategies
+└── compliance/     ← Legal & regulatory
 ```
 
 ## Contents
@@ -59,6 +61,16 @@ Testing strategies and patterns:
 | `e2e.md`          | End-to-end testing with BDD style    |
 | `mocking.md`      | Mocks, stubs, spies, MSW             |
 | `organization.md` | File structure, naming, coverage     |
+
+### compliance/
+
+Legal and regulatory requirements:
+
+| File           | Purpose                                         |
+| -------------- | ----------------------------------------------- |
+| `README.md`    | Overview, when compliance applies               |
+| `legal.md`     | GDPR, CCPA, privacy policy, data rights         |
+| `analytics.md` | Privacy-first analytics, consent-based tracking |
 
 ## See Also
 
