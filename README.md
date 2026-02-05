@@ -41,7 +41,7 @@ docs/
 | I'm building...       | Start with                                    |
 | --------------------- | --------------------------------------------- |
 | Internal vanilla site | `rules/workflows/vanilla-internal.md`         |
-| Public vanilla site   | `vanilla-public.md` (coming in Iteration 2)   |
+| Public vanilla site   | `rules/workflows/vanilla-public.md`           |
 | Business app          | `vanilla-business.md` (coming in Iteration 3) |
 
 ## Roadmap
@@ -49,7 +49,7 @@ docs/
 This toolkit is being restructured across 10 iterations:
 
 - **Iteration 1** ✅ Foundation + Web-UI core
-- **Iteration 2** Security baseline, observability
+- **Iteration 2** ✅ Core invariants (architecture, error model, security, observability)
 - **Iteration 3** Stage gates (MVP/beta/prod)
 - **Iteration 4** Git workflows, CI/CD
 - **Iteration 5** Business workflows

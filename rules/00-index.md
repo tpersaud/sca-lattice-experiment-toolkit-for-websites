@@ -21,9 +21,17 @@ docs/rules/
 ├─ 00-index.md          ← You are here
 ├─ general/             ← Shared knowledge (all disciplines use)
 │  └─ core/                Universal invariants
+│     ├─ 00-precedence.md
+│     ├─ 01-precision-contracts.md
+│     ├─ 02-architecture-boundaries.md
+│     ├─ 03-error-model.md
+│     ├─ 04-security-baseline.md
+│     └─ 05-observability-baseline.md
 ├─ discipline/          ← Platform-specific
 │  └─ web-ui/              Browser front-end
 └─ workflows/           ← Entry points (compose general + discipline)
+   ├─ vanilla-internal.md
+   └─ vanilla-public.md
 ```
 
 ---
@@ -38,18 +46,18 @@ docs/rules/
 
 ## Quick Reference
 
-| I'm building...       | Start with workflow         | Loads                                  |
-|-----------------------|-----------------------------|----------------------------------------|
-| Internal vanilla site | `vanilla-internal.md`       | `general/core/*` + `discipline/web-ui/*` |
-| Public vanilla site   | `vanilla-public.md` (iter 2)| + SEO + stricter security              |
-| Business app          | `vanilla-business.md` (iter 3) | + stage gates + QA                  |
+| I'm building...       | Start with workflow            | Loads                                    |
+| --------------------- | ------------------------------ | ---------------------------------------- |
+| Internal vanilla site | `vanilla-internal.md`          | `general/core/*` + `discipline/web-ui/*` |
+| Public vanilla site   | `vanilla-public.md`            | + SEO + stricter security                |
+| Business app          | `vanilla-business.md` (iter 3) | + stage gates + QA                       |
 
 ---
 
 ## Roadmap
 
-Future iterations will add:
-- **Iteration 2:** Security baseline, observability
+- **Iteration 1:** ✅ Foundation + Web-UI core
+- **Iteration 2:** ✅ Core invariants (architecture, error model, security, observability)
 - **Iteration 3:** Stage gates (MVP/beta/prod)
 - **Iteration 4:** Git workflows, CI/CD
 - **Iteration 5:** Business workflows

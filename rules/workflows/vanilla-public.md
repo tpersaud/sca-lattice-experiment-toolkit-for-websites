@@ -1,0 +1,223 @@
+# Vanilla Public Website Workflow
+
+Workflow for building public-facing vanilla (no framework) websites with SEO and stricter security.
+
+---
+
+## When to Use
+
+- Public websites indexed by search engines
+- Marketing sites, blogs, landing pages
+- Any site accessible without authentication
+- Vanilla HTML/CSS/JavaScript (no React, Vue, etc.)
+
+## Extends
+
+This workflow extends `vanilla-internal.md` with additional requirements for public exposure.
+
+---
+
+## Rules to Load
+
+Load these rules in order:
+
+### 1. General Core (Always)
+
+```
+general/core/00-precedence.md           ← Project rules win
+general/core/01-precision-contracts.md  ← Error boundaries
+general/core/02-architecture-boundaries.md ← Layer separation
+general/core/03-error-model.md          ← Error classification
+general/core/04-security-baseline.md    ← CSP, XSS prevention (CRITICAL for public)
+general/core/05-observability-baseline.md ← Monitoring, analytics
+```
+
+### 2. Discipline (Web UI)
+
+```
+discipline/web-ui/html.md               ← Document structure, forms
+discipline/web-ui/css.md                ← BEM, responsive
+discipline/web-ui/javascript.md         ← ES modules, DOM
+discipline/web-ui/accessibility.md      ← WCAG 2.2 AA
+discipline/web-ui/performance.md        ← Core Web Vitals (SEO ranking factor)
+discipline/web-ui/seo.md                ← Meta tags, structured data (REQUIRED)
+```
+
+---
+
+## Public-Specific Requirements
+
+### Security (Stricter)
+
+Public sites are attack targets. Apply these strictly:
+
+- [ ] CSP header configured and tested
+- [ ] HTTPS enforced with HSTS preload
+- [ ] All forms have CSRF protection
+- [ ] Rate limiting on form submissions
+- [ ] Honeypot fields for bot protection
+- [ ] No sensitive data in client-side code
+
+### SEO (Required)
+
+```html
+<head>
+  <!-- Essential -->
+  <title>Page Title | Brand (50-60 chars)</title>
+  <meta name="description" content="155-160 char description">
+  <link rel="canonical" href="https://example.com/page">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Page Title">
+  <meta property="og:description" content="Description">
+  <meta property="og:image" content="https://example.com/og-image.jpg">
+  
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    { "@context": "https://schema.org", ... }
+  </script>
+</head>
+```
+
+### Performance (SEO Impact)
+
+Core Web Vitals affect search rankings:
+
+| Metric | Target | Priority |
+|--------|--------|----------|
+| LCP | < 2.5s | Critical |
+| INP | < 200ms | High |
+| CLS | < 0.1 | High |
+
+### Analytics (Privacy-First)
+
+```javascript
+// Only load after consent
+if (userConsent.analytics) {
+  loadAnalytics();
+}
+```
+
+---
+
+## Project Setup
+
+### Folder Structure
+
+```
+project/
+├── public/
+│   ├── index.html
+│   ├── robots.txt          ← Required for public
+│   └── sitemap.xml         ← Required for public
+├── src/
+│   ├── css/
+│   └── js/
+├── assets/
+│   ├── images/
+│   └── og-images/          ← Social sharing images
+└── docs/
+```
+
+### Required Files
+
+#### robots.txt
+
+```
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+#### sitemap.xml
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://example.com/</loc>
+    <lastmod>2026-01-18</lastmod>
+    <priority>1.0</priority>
+  </url>
+</urlset>
+```
+
+---
+
+## Pre-Launch Checklist
+
+### Security
+
+- [ ] CSP header tested (no console errors)
+- [ ] HTTPS with valid certificate
+- [ ] HSTS header configured
+- [ ] Security headers scan passes (securityheaders.com)
+- [ ] Forms have CSRF tokens
+- [ ] No API keys in client code
+
+### SEO
+
+- [ ] Unique title per page (50-60 chars)
+- [ ] Unique meta description per page (155-160 chars)
+- [ ] Canonical URLs set
+- [ ] Open Graph tags for social sharing
+- [ ] JSON-LD structured data
+- [ ] robots.txt configured
+- [ ] sitemap.xml submitted to Search Console
+- [ ] Mobile-friendly (responsive)
+
+### Performance
+
+- [ ] Lighthouse score > 90 (all categories)
+- [ ] Core Web Vitals passing
+- [ ] Images optimized (AVIF/WebP)
+- [ ] Hero image preloaded
+- [ ] No render-blocking resources
+
+### Accessibility
+
+- [ ] Lighthouse accessibility score 100
+- [ ] Keyboard navigation works
+- [ ] Screen reader tested
+- [ ] Color contrast passes
+
+### Analytics
+
+- [ ] Consent banner implemented
+- [ ] Analytics loads only after consent
+- [ ] Privacy policy linked
+
+---
+
+## Quick Reference
+
+| Task | Rule File |
+|------|-----------|
+| Meta tags, structured data | `discipline/web-ui/seo.md` |
+| CSP, XSS prevention | `general/core/04-security-baseline.md` |
+| Core Web Vitals | `discipline/web-ui/performance.md` |
+| Error tracking | `general/core/05-observability-baseline.md` |
+| Form security | `discipline/web-ui/html.md` |
+
+---
+
+## Difference from Internal
+
+| Aspect | Internal | Public |
+|--------|----------|--------|
+| SEO | Not needed | Required |
+| Security | Standard | Stricter (public exposure) |
+| Analytics | Optional | Required (with consent) |
+| Monitoring | Basic | Full observability |
+| Error pages | Simple | Branded, accessible |
+
+---
+
+## See Also
+
+- `vanilla-internal.md` — Base workflow (internal sites)
+- `vanilla-business.md` — For production apps (adds QA gates) [Iteration 3]
+- `../00-index.md` — Lattice router
