@@ -23,7 +23,10 @@ docs/
 │   │   ├── patterns/            Design patterns (GoF)
 │   │   └── cs/                  CS fundamentals
 │   ├── discipline/              Platform-specific
-│   │   └── web-ui/              Browser front-end
+│   │   ├── web-ui/              Browser front-end
+│   │   ├── api/                 REST/GraphQL APIs
+│   │   ├── mobile/              iOS, Android, cross-platform
+│   │   └── desktop/             Electron, Tauri, native
 │   ├── lang/                    Language deep dives
 │   │   ├── javascript/          Runtime patterns
 │   │   ├── typescript/          Type system
@@ -68,7 +71,7 @@ This toolkit is being restructured across 10 iterations:
 - **Iteration 5** ✅ Build tools + stage gates + business workflow
 - **Iteration 6** ✅ Design patterns + CS fundamentals
 - **Iteration 7** ✅ CSS deep dive (flexbox, grid, Tailwind, CSS-in-JS)
-- **Iteration 8** Platform disciplines (API, mobile, desktop)
+- **Iteration 8** ✅ Platform disciplines (API, mobile, desktop)
 - **Iteration 9** Internationalization (i18n)
 - **Iteration 10** Testing strategies
 

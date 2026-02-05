@@ -12,7 +12,10 @@ While `general/` contains universal knowledge, `discipline/` contains rules spec
 
 ```
 discipline/
-└── web-ui/         ← Browser front-end (HTML/CSS/JS)
+├── web-ui/         ← Browser front-end (HTML/CSS/JS)
+├── api/            ← REST/GraphQL APIs
+├── mobile/         ← iOS, Android, cross-platform
+└── desktop/        ← Electron, Tauri, native
 ```
 
 ## Current Disciplines
@@ -28,12 +31,37 @@ Rules for browser-based user interfaces:
 - Performance (Core Web Vitals)
 - SEO
 
+### api/
+
+Rules for building web APIs:
+
+- REST conventions (HTTP methods, status codes)
+- GraphQL patterns
+- Authentication (JWT, OAuth, API keys)
+- Versioning and rate limiting
+- Documentation (OpenAPI/Swagger)
+
+### mobile/
+
+Rules for mobile applications:
+
+- Cross-platform (React Native, Flutter, Capacitor)
+- iOS-specific (Swift/SwiftUI)
+- Android-specific (Kotlin/Compose)
+- Navigation and offline patterns
+
+### desktop/
+
+Rules for desktop applications:
+
+- Electron patterns and security
+- Tauri (Rust + web) — **preferred for new projects**
+- Native considerations
+- Packaging and distribution
+
 ## Future Disciplines
 
-- `discipline/api/` — REST/GraphQL APIs (Iteration 10)
-- `discipline/mobile/` — iOS, Android, cross-platform (Iteration 10)
-- `discipline/desktop/` — Electron, native apps (Iteration 10)
-- `discipline/scripting/` — CLI tools, automation (Iteration 9)
+- `discipline/scripting/` — CLI tools, automation
 
 ## How Disciplines Work
 
