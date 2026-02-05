@@ -15,15 +15,15 @@ Web application with stage gates, QA requirements, and production readiness.
 
 ```yaml
 base:
-  - general/core/*           # Universal invariants
-  - discipline/web-ui/*      # Web fundamentals
+  - core/* # Universal invariants
+  - discipline/web-ui/* # Web fundamentals
 
 stage-specific:
   - general/stage/{current}/* # Requirements for current stage
 
 tooling:
-  - tooling/linting/*        # Code quality
-  - tooling/bundlers/*       # Build tools
+  - tooling/linting/* # Code quality
+  - tooling/bundlers/* # Build tools
 ```
 
 ---
@@ -54,11 +54,13 @@ Before advancing to next stage:
 **Purpose:** Learning, experimentation
 
 **Process:**
+
 - No formal process
 - No reviews required
 - Disposable code
 
 **Exit Criteria:**
+
 - [ ] Learned what you needed
 - [ ] Ready to start proper project
 
@@ -69,6 +71,7 @@ Before advancing to next stage:
 **Purpose:** Prove core value proposition
 
 **Process:**
+
 ```markdown
 1. Define scope (1 page max)
 2. Build core feature
@@ -77,12 +80,14 @@ Before advancing to next stage:
 ```
 
 **Checklist:**
+
 - [ ] Core user flow works
 - [ ] Basic security (no obvious holes)
 - [ ] Can be demonstrated
 - [ ] Stakeholder approval
 
 **Exit Criteria:**
+
 - [ ] Value proposition validated
 - [ ] Green light to continue
 
@@ -93,6 +98,7 @@ Before advancing to next stage:
 **Purpose:** Internal testing, stabilization
 
 **Process:**
+
 ```markdown
 1. Team uses product daily (dogfooding)
 2. Bug tracking active
@@ -101,6 +107,7 @@ Before advancing to next stage:
 ```
 
 **Checklist:**
+
 - [ ] All MVP features complete
 - [ ] Error handling improved
 - [ ] Authorization working
@@ -108,6 +115,7 @@ Before advancing to next stage:
 - [ ] Unit test coverage 70%+
 
 **Exit Criteria:**
+
 - [ ] No critical bugs for 1 week
 - [ ] Team confident in stability
 
@@ -118,6 +126,7 @@ Before advancing to next stage:
 **Purpose:** External validation, polish
 
 **Process:**
+
 ```markdown
 1. Recruit beta users
 2. Collect feedback weekly
@@ -126,6 +135,7 @@ Before advancing to next stage:
 ```
 
 **Checklist:**
+
 - [ ] Feature complete
 - [ ] E2E tests for user journeys
 - [ ] Cross-browser tested
@@ -136,6 +146,7 @@ Before advancing to next stage:
 - [ ] Basic alerting configured
 
 **Exit Criteria:**
+
 - [ ] No critical bugs for 2 weeks
 - [ ] User satisfaction meets threshold
 - [ ] Performance targets met
@@ -147,6 +158,7 @@ Before advancing to next stage:
 **Purpose:** Serve all users reliably
 
 **Process:**
+
 ```markdown
 1. Final security audit
 2. Load testing (2x expected)
@@ -156,6 +168,7 @@ Before advancing to next stage:
 ```
 
 **Checklist:**
+
 - [ ] Security audit passed
 - [ ] Penetration test passed (if required)
 - [ ] Load tested at 2x capacity
@@ -166,6 +179,7 @@ Before advancing to next stage:
 - [ ] Documentation complete
 
 **Exit Criteria:**
+
 - [ ] SLOs being met
 - [ ] Operations stable
 - [ ] Team confident
@@ -176,12 +190,12 @@ Before advancing to next stage:
 
 ### Test Requirements by Stage
 
-| Stage | Unit | Integration | E2E | Performance | Security |
-|-------|------|-------------|-----|-------------|----------|
-| MVP | Smoke | Critical path | - | - | Basic |
-| Alpha | 70%+ | All paths | - | - | Auth/AuthZ |
-| Beta | 80%+ | All paths | User journeys | Basic | Headers, rate limiting |
-| Prod | 85%+ | All paths | Full suite | Load test | Full audit |
+| Stage | Unit  | Integration   | E2E           | Performance | Security               |
+| ----- | ----- | ------------- | ------------- | ----------- | ---------------------- |
+| MVP   | Smoke | Critical path | -             | -           | Basic                  |
+| Alpha | 70%+  | All paths     | -             | -           | Auth/AuthZ             |
+| Beta  | 80%+  | All paths     | User journeys | Basic       | Headers, rate limiting |
+| Prod  | 85%+  | All paths     | Full suite    | Load test   | Full audit             |
 
 ### QA Sign-off
 
@@ -194,19 +208,22 @@ Each stage advancement requires QA verification:
 **QA Lead:** [Name]
 
 ### Verification
+
 - [ ] All tests passing
 - [ ] Coverage targets met
 - [ ] Manual testing complete
 - [ ] No blocking issues
 
 ### Known Issues
+
 - [List any accepted issues]
 
 ### Recommendation
+
 - [ ] Approved for [Next Stage]
 - [ ] Not approved: [Reason]
 
-**Signature:** _______________
+**Signature:** ******\_\_\_******
 ```
 
 ---
@@ -246,30 +263,30 @@ stages:
   - security-scan
   - deploy-staging
   - smoke-tests
-  - manual-qa        # Gate for beta/prod
+  - manual-qa # Gate for beta/prod
   - deploy-production
   - post-deploy-verify
 ```
 
 ### Environment Mapping
 
-| Stage | Environment | Deploy Method |
-|-------|-------------|---------------|
-| MVP | Dev/Staging | Auto |
-| Alpha | Staging | Auto |
-| Beta | Staging | Auto |
-| Prod | Production | Manual approval |
+| Stage | Environment | Deploy Method   |
+| ----- | ----------- | --------------- |
+| MVP   | Dev/Staging | Auto            |
+| Alpha | Staging     | Auto            |
+| Beta  | Staging     | Auto            |
+| Prod  | Production  | Manual approval |
 
 ---
 
 ## Documentation Requirements
 
-| Stage | Required Docs |
-|-------|---------------|
-| MVP | 1-page scope |
-| Alpha | Technical overview |
-| Beta | User guide, API docs |
-| Prod | Full docs, runbooks, architecture |
+| Stage | Required Docs                     |
+| ----- | --------------------------------- |
+| MVP   | 1-page scope                      |
+| Alpha | Technical overview                |
+| Beta  | User guide, API docs              |
+| Prod  | Full docs, runbooks, architecture |
 
 ---
 

@@ -17,11 +17,11 @@ Workflow for building internal vanilla (no framework) websites.
 
 Load these rules in order:
 
-### 1. General (Always)
+### 1. Core (Always)
 
 ```
-general/core/00-precedence.md      ← Project rules win
-general/core/01-precision-contracts.md  ← Error boundaries
+core/00-precedence.md              ← Project rules win
+core/01-precision-contracts.md     ← Error boundaries
 ```
 
 ### 2. Discipline (Web UI)
@@ -65,31 +65,31 @@ project/
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>App Name</title>
-  <link rel="stylesheet" href="/src/css/main.css">
-</head>
-<body>
-  <a href="#main" class="skip-link">Skip to content</a>
-  
-  <header class="header" role="banner">
-    <nav class="nav" role="navigation" aria-label="Main">
-      <!-- Navigation -->
-    </nav>
-  </header>
-  
-  <main id="main" class="main" role="main">
-    <!-- Content -->
-  </main>
-  
-  <footer class="footer" role="contentinfo">
-    <!-- Footer -->
-  </footer>
-  
-  <script type="module" src="/src/js/main.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>App Name</title>
+    <link rel="stylesheet" href="/src/css/main.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <header class="header" role="banner">
+      <nav class="nav" role="navigation" aria-label="Main">
+        <!-- Navigation -->
+      </nav>
+    </header>
+
+    <main id="main" class="main" role="main">
+      <!-- Content -->
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <!-- Footer -->
+    </footer>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
 </html>
 ```
 
@@ -110,11 +110,11 @@ project/
   --color-primary: #3b82f6;
   --color-error: #dc2626;
   --color-success: #10b981;
-  
+
   --spacing-sm: 0.5rem;
   --spacing-md: 1rem;
   --spacing-lg: 1.5rem;
-  
+
   --transition-fast: 150ms ease;
 }
 
@@ -192,13 +192,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 ## Quick Reference
 
-| Task | Rule File |
-|------|-----------|
-| Form validation | `discipline/web-ui/html.md` |
-| Responsive layout | `discipline/web-ui/css.md` |
-| Async error handling | `general/core/01-precision-contracts.md` |
-| Screen reader support | `discipline/web-ui/accessibility.md` |
-| Image optimization | `discipline/web-ui/performance.md` |
+| Task                  | Rule File                                |
+| --------------------- | ---------------------------------------- |
+| Form validation       | `discipline/web-ui/html.md`              |
+| Responsive layout     | `discipline/web-ui/css.md`               |
+| Async error handling  | `general/core/01-precision-contracts.md` |
+| Screen reader support | `discipline/web-ui/accessibility.md`     |
+| Image optimization    | `discipline/web-ui/performance.md`       |
 
 ---
 

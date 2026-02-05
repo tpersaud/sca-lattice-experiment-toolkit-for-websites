@@ -21,15 +21,15 @@ This workflow extends `vanilla-internal.md` with additional requirements for pub
 
 Load these rules in order:
 
-### 1. General Core (Always)
+### 1. Core (Always)
 
 ```
-general/core/00-precedence.md           ← Project rules win
-general/core/01-precision-contracts.md  ← Error boundaries
-general/core/02-architecture-boundaries.md ← Layer separation
-general/core/03-error-model.md          ← Error classification
-general/core/04-security-baseline.md    ← CSP, XSS prevention (CRITICAL for public)
-general/core/05-observability-baseline.md ← Monitoring, analytics
+core/00-precedence.md              ← Project rules win
+core/01-precision-contracts.md     ← Error boundaries
+core/02-architecture-boundaries.md ← Layer separation
+core/03-error-model.md             ← Error classification
+core/04-security-baseline.md       ← CSP, XSS prevention (CRITICAL for public)
+core/05-observability-baseline.md  ← Monitoring, analytics
 ```
 
 ### 2. Discipline (Web UI)
@@ -64,14 +64,14 @@ Public sites are attack targets. Apply these strictly:
 <head>
   <!-- Essential -->
   <title>Page Title | Brand (50-60 chars)</title>
-  <meta name="description" content="155-160 char description">
-  <link rel="canonical" href="https://example.com/page">
-  
+  <meta name="description" content="155-160 char description" />
+  <link rel="canonical" href="https://example.com/page" />
+
   <!-- Open Graph -->
-  <meta property="og:title" content="Page Title">
-  <meta property="og:description" content="Description">
-  <meta property="og:image" content="https://example.com/og-image.jpg">
-  
+  <meta property="og:title" content="Page Title" />
+  <meta property="og:description" content="Description" />
+  <meta property="og:image" content="https://example.com/og-image.jpg" />
+
   <!-- Structured Data -->
   <script type="application/ld+json">
     { "@context": "https://schema.org", ... }
@@ -83,11 +83,11 @@ Public sites are attack targets. Apply these strictly:
 
 Core Web Vitals affect search rankings:
 
-| Metric | Target | Priority |
-|--------|--------|----------|
-| LCP | < 2.5s | Critical |
-| INP | < 200ms | High |
-| CLS | < 0.1 | High |
+| Metric | Target  | Priority |
+| ------ | ------- | -------- |
+| LCP    | < 2.5s  | Critical |
+| INP    | < 200ms | High     |
+| CLS    | < 0.1   | High     |
 
 ### Analytics (Privacy-First)
 
@@ -194,25 +194,25 @@ Sitemap: https://example.com/sitemap.xml
 
 ## Quick Reference
 
-| Task | Rule File |
-|------|-----------|
-| Meta tags, structured data | `discipline/web-ui/seo.md` |
-| CSP, XSS prevention | `general/core/04-security-baseline.md` |
-| Core Web Vitals | `discipline/web-ui/performance.md` |
-| Error tracking | `general/core/05-observability-baseline.md` |
-| Form security | `discipline/web-ui/html.md` |
+| Task                       | Rule File                                   |
+| -------------------------- | ------------------------------------------- |
+| Meta tags, structured data | `discipline/web-ui/seo.md`                  |
+| CSP, XSS prevention        | `general/core/04-security-baseline.md`      |
+| Core Web Vitals            | `discipline/web-ui/performance.md`          |
+| Error tracking             | `general/core/05-observability-baseline.md` |
+| Form security              | `discipline/web-ui/html.md`                 |
 
 ---
 
 ## Difference from Internal
 
-| Aspect | Internal | Public |
-|--------|----------|--------|
-| SEO | Not needed | Required |
-| Security | Standard | Stricter (public exposure) |
-| Analytics | Optional | Required (with consent) |
-| Monitoring | Basic | Full observability |
-| Error pages | Simple | Branded, accessible |
+| Aspect      | Internal   | Public                     |
+| ----------- | ---------- | -------------------------- |
+| SEO         | Not needed | Required                   |
+| Security    | Standard   | Stricter (public exposure) |
+| Analytics   | Optional   | Required (with consent)    |
+| Monitoring  | Basic      | Full observability         |
+| Error pages | Simple     | Branded, accessible        |
 
 ---
 

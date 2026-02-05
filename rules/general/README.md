@@ -1,41 +1,27 @@
 # General
 
-Shared knowledge that applies across **all disciplines**.
+Lifecycle and cross-cutting concerns that apply across **all disciplines**.
 
 ---
 
 ## Purpose
 
-This folder contains universal rules and patterns that every project should follow, regardless of platform (web, mobile, API, desktop).
+This folder contains lifecycle rules (git, testing, deployment) and cross-cutting concerns (i18n, compliance) that every project may need.
+
+**Note:** Core invariants, CS fundamentals, and design patterns have been promoted to top-level folders (`../core/`, `../cs/`, `../patterns/`).
 
 ## Structure
 
 ```
 general/
-├── core/           ← Universal invariants (always loaded first)
 ├── git/            ← Version control, CI/CD
 ├── stage/          ← Production readiness gates
-├── patterns/       ← Design patterns (GoF)
-├── cs/             ← CS fundamentals
 ├── i18n/           ← Internationalization
 ├── testing/        ← Testing strategies
 └── compliance/     ← Legal & regulatory
 ```
 
 ## Contents
-
-### core/
-
-Foundational rules that form the base of every workflow:
-
-| File                            | Purpose                                 |
-| ------------------------------- | --------------------------------------- |
-| `00-precedence.md`              | Project rules win over toolkit defaults |
-| `01-precision-contracts.md`     | Explicit boundaries between components  |
-| `02-architecture-boundaries.md` | Dependency direction, layer separation  |
-| `03-error-model.md`             | Error classification and recovery       |
-| `04-security-baseline.md`       | CSP, XSS prevention, input validation   |
-| `05-observability-baseline.md`  | Logging, metrics, error tracking        |
 
 ### i18n/
 

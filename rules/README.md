@@ -12,12 +12,12 @@ This folder contains **what to do** — the rules, patterns, and best practices.
 
 ```
 rules/
-├── general/             ← Shared knowledge (all projects use)
-│   ├── core/               Universal invariants
+├── core/                ← Invariants (always loaded first)
+├── cs/                  ← CS fundamentals (reference material)
+├── patterns/            ← Design patterns (GoF)
+├── general/             ← Lifecycle (git, stage, i18n, testing, compliance)
 │   ├── git/                Version control + CI/CD
 │   ├── stage/              Production readiness gates
-│   ├── patterns/           Design patterns (GoF)
-│   ├── cs/                 CS fundamentals
 │   ├── i18n/               Internationalization
 │   ├── testing/            Testing strategies
 │   └── compliance/         Legal & regulatory
@@ -48,12 +48,15 @@ Each folder has a **README.md** explaining its purpose.
 
 ## Folder Types
 
-| Type | Purpose | Example |
-|------|---------|---------|
-| `general/` | Cross-cutting concerns | Security, testing, git |
-| `discipline/` | Platform-specific | Web vs mobile vs API |
-| `lang/` | Language patterns | JS quirks, TS types, CSS |
-| `tooling/` | Dev environment | Linting, bundlers |
+| Type          | Purpose                   | Example                      |
+| ------------- | ------------------------- | ---------------------------- |
+| `core/`       | Invariants (always first) | Precedence, security, errors |
+| `cs/`         | Reference material        | Algorithms, data structures  |
+| `patterns/`   | Design patterns           | GoF, architectural           |
+| `general/`    | Lifecycle concerns        | Git, testing, i18n           |
+| `discipline/` | Platform-specific         | Web vs mobile vs API         |
+| `lang/`       | Language patterns         | JS quirks, TS types, CSS     |
+| `tooling/`    | Dev environment           | Linting, bundlers            |
 
 ---
 
