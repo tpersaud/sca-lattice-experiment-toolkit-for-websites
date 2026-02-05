@@ -14,14 +14,18 @@ A curated collection of rules and workflows for AI-assisted website development.
 
 ```
 docs/
-├── rules/                    ← NEW: Structured lattice
+├── rules/                    ← Structured lattice
 │   ├── 00-index.md              Router (start here)
 │   ├── general/                 Shared knowledge
 │   │   └── core/                Universal invariants
 │   ├── discipline/              Platform-specific
 │   │   └── web-ui/              Browser front-end
+│   ├── lang/                    Language deep dives
+│   │   ├── javascript/          Runtime patterns
+│   │   ├── typescript/          Type system
+│   │   ├── css/                 Styling patterns
+│   │   └── html/                Markup patterns
 │   └── workflows/               Entry points
-│       └── vanilla-internal.md  Composes rules for vanilla sites
 │
 ├── rules/                    ← LEGACY: Flat files (being migrated)
 │   └── [22 files]
@@ -29,6 +33,8 @@ docs/
 └── workflows/                ← LEGACY: Existing workflows
     └── [5 files]
 ```
+
+Each folder has a **README.md** explaining its purpose.
 
 ## How to Use
 
@@ -42,7 +48,7 @@ docs/
 | --------------------- | --------------------------------------------- |
 | Internal vanilla site | `rules/workflows/vanilla-internal.md`         |
 | Public vanilla site   | `rules/workflows/vanilla-public.md`           |
-| Business app          | `vanilla-business.md` (coming in Iteration 3) |
+| Business app          | `vanilla-business.md` (coming in Iteration 5) |
 
 ## Roadmap
 
@@ -50,13 +56,13 @@ This toolkit is being restructured across 10 iterations:
 
 - **Iteration 1** ✅ Foundation + Web-UI core
 - **Iteration 2** ✅ Core invariants (architecture, error model, security, observability)
-- **Iteration 3** Stage gates (MVP/beta/prod)
+- **Iteration 3** ✅ Language deep dives + folder READMEs
 - **Iteration 4** Git workflows, CI/CD
-- **Iteration 5** Business workflows
+- **Iteration 5** Business workflows + stage gates
 - **Iteration 6** CS fundamentals
 - **Iteration 7** Testing strategies
 - **Iteration 8** Internationalization
-- **Iteration 9** Language deep dives (JS, TS, CSS, HTML, SQL)
+- **Iteration 9** SQL deep dive
 - **Iteration 10** Platform disciplines (API, mobile, desktop)
 
 ## Legacy Files

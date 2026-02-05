@@ -21,18 +21,19 @@ docs/rules/
 ├─ 00-index.md          ← You are here
 ├─ general/             ← Shared knowledge (all disciplines use)
 │  └─ core/                Universal invariants
-│     ├─ 00-precedence.md
-│     ├─ 01-precision-contracts.md
-│     ├─ 02-architecture-boundaries.md
-│     ├─ 03-error-model.md
-│     ├─ 04-security-baseline.md
-│     └─ 05-observability-baseline.md
 ├─ discipline/          ← Platform-specific
 │  └─ web-ui/              Browser front-end
-└─ workflows/           ← Entry points (compose general + discipline)
+├─ lang/                ← Language deep dives (cross-cutting)
+│  ├─ javascript/          Runtime patterns
+│  ├─ typescript/          Type system (extends JS)
+│  ├─ css/                 Styling patterns
+│  └─ html/                Markup patterns
+└─ workflows/           ← Entry points (compose general + discipline + lang)
    ├─ vanilla-internal.md
    └─ vanilla-public.md
 ```
+
+Each folder has a **README.md** explaining its purpose and contents.
 
 ---
 
@@ -50,7 +51,7 @@ docs/rules/
 | --------------------- | ------------------------------ | ---------------------------------------- |
 | Internal vanilla site | `vanilla-internal.md`          | `general/core/*` + `discipline/web-ui/*` |
 | Public vanilla site   | `vanilla-public.md`            | + SEO + stricter security                |
-| Business app          | `vanilla-business.md` (iter 3) | + stage gates + QA                       |
+| Business app          | `vanilla-business.md` (iter 5) | + stage gates + QA                       |
 
 ---
 
@@ -58,11 +59,11 @@ docs/rules/
 
 - **Iteration 1:** ✅ Foundation + Web-UI core
 - **Iteration 2:** ✅ Core invariants (architecture, error model, security, observability)
-- **Iteration 3:** Stage gates (MVP/beta/prod)
+- **Iteration 3:** ✅ Language deep dives + folder READMEs
 - **Iteration 4:** Git workflows, CI/CD
-- **Iteration 5:** Business workflows
+- **Iteration 5:** Business workflows + stage gates
 - **Iteration 6:** CS fundamentals (architecture, algorithms)
 - **Iteration 7:** Testing strategies
 - **Iteration 8:** i18n
-- **Iteration 9:** Language deep dives (JS, TS, CSS, HTML, SQL)
+- **Iteration 9:** SQL deep dive
 - **Iteration 10:** Platform disciplines (API, mobile, desktop)
