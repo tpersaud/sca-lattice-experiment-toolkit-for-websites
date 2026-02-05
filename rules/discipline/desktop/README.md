@@ -80,4 +80,4 @@ Team knows C#?
 
 - `../web-ui/` — Web patterns (UI layer)
 - `../../lang/javascript/` — JS patterns
-- `../../general/core/security.md` — Security principles
+- `../../core/security.md` — Security principles

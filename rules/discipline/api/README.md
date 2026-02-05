@@ -51,5 +51,5 @@ Any project exposing an API:
 ## See Also
 
 - `../web-ui/` — Frontend consuming APIs
-- `../../general/core/security.md` — Security patterns
-- `../../general/core/error-model.md` — Error handling principles
+- `../../core/security.md` — Security patterns
+- `../../core/error-model.md` — Error handling principles

@@ -231,5 +231,5 @@ requestIdleCallback(() => {
 
 ## See Also
 
-- `../../general/core/03-error-model.md` — Error handling patterns
+- `../../core/03-error-model.md` — Error handling patterns
 - `workers.md` — Offload heavy work to Web Workers

@@ -257,6 +257,6 @@ const canAccess = (user, resource, action) => {
 
 ## See Also
 
-- `../../general/core/security.md` — Security principles
+- `../../core/security.md` — Security principles
 - `rate-limiting.md` — Rate limiting
 - `error-handling.md` — Auth error responses

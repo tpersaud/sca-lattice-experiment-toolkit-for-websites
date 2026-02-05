@@ -238,7 +238,7 @@ Special characters and screen reader pronunciation depend on proper encoding.
 
 ## Depends On
 
-- `../../general/core/00-precedence.md` — Override rules
+- `../../core/00-precedence.md` — Override rules
 
 ## See Also
 

@@ -268,7 +268,7 @@ form.addEventListener('submit', async (e) => {
 
 ## Depends On
 
-- `../../general/core/01-precision-contracts.md` — Error handling
+- `../../core/01-precision-contracts.md` — Error handling
 
 ## See Also
 

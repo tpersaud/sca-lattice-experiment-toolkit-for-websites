@@ -59,4 +59,4 @@ array.sort((a, b) => a - b);
 
 ## See Also
 
-- `../00-index.md` — Lattice router
+- `../README.md` — Lattice router

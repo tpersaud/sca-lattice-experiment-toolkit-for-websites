@@ -282,4 +282,4 @@ export function createMenu(mainWindow: BrowserWindow): void {
 
 - `tauri.md` — Lighter alternative
 - `distribution.md` — Packaging and updates
-- `../../general/core/security.md` — Security principles
+- `../../core/security.md` — Security principles

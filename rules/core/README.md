@@ -32,8 +32,8 @@ Every workflow should start with:
 ## Rules to Load
 
 ### 1. General Core (Always)
-general/core/00-precedence.md
-general/core/01-precision-contracts.md
+core/00-precedence.md
+core/01-precision-contracts.md
 ...
 ```
 

@@ -35,8 +35,8 @@ Rules for browser-based front-end development.
 
 For vanilla web projects, load in this order:
 
-1. `../../general/core/00-precedence.md` — Precedence rules
-2. `../../general/core/01-precision-contracts.md` — Error boundaries
+1. `../../core/00-precedence.md` — Precedence rules
+2. `../../core/01-precision-contracts.md` — Error boundaries
 3. `html.md` — Structure first
 4. `css.md` — Styling
 5. `javascript.md` — Behavior
@@ -48,7 +48,7 @@ For vanilla web projects, load in this order:
 
 ## Depends On
 
-- `general/core/*` — Universal invariants
+- `core/*` — Universal invariants
 
 ## See Also
 

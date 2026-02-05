@@ -227,7 +227,7 @@ const response = await fetch(url, {
 
 ## Depends On
 
-- `../../general/core/01-precision-contracts.md` — Error handling
+- `../../core/01-precision-contracts.md` — Error handling
 
 ## See Also
 

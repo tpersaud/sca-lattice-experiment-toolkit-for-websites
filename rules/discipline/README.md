@@ -68,7 +68,7 @@ Rules for desktop applications:
 Each discipline:
 
 1. Has an `_index.md` router explaining its contents
-2. References `general/core/*` for universal rules
+2. References `core/*` for universal rules
 3. References `lang/*` for language-specific patterns
 4. Can have nested platform splits (e.g., `mobile/ios/`, `mobile/android/`)
 

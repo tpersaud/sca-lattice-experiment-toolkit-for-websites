@@ -261,7 +261,7 @@ requestAnimationFrame(() => {
 
 ## Depends On
 
-- `../../general/core/00-precedence.md` — Override rules
+- `../../core/00-precedence.md` — Override rules
 
 ## See Also
 

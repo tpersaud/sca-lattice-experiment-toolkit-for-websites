@@ -137,4 +137,4 @@ formatter.format(1234.56); // "1.234,56 €"
 
 - `../../discipline/web-ui/` — UI patterns
 - `../../lang/css/` — CSS patterns for RTL
-- `../../general/core/` — Core principles
+- `../../core/` — Core principles

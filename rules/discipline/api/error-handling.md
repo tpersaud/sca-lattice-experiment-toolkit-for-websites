@@ -324,6 +324,6 @@ Alternative standard format:
 
 ## See Also
 
-- `../../general/core/error-model.md` — Error handling principles
+- `../../core/error-model.md` — Error handling principles
 - `rest.md` — HTTP status codes
 - `documentation.md` — Documenting errors

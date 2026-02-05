@@ -226,4 +226,4 @@ Need unique values?
 ## See Also
 
 - `async.md` — Async iteration patterns
-- `../../general/core/02-architecture-boundaries.md` — Data at boundaries
+- `../../core/02-architecture-boundaries.md` — Data at boundaries

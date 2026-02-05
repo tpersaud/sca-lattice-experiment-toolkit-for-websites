@@ -306,4 +306,4 @@ fn open_settings(app: tauri::AppHandle) -> Result<(), String> {
 
 - `electron.md` — Alternative framework
 - `distribution.md` — Packaging and updates
-- `../../general/core/security.md` — Security principles
+- `../../core/security.md` — Security principles

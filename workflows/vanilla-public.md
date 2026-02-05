@@ -197,9 +197,9 @@ Sitemap: https://example.com/sitemap.xml
 | Task                       | Rule File                                   |
 | -------------------------- | ------------------------------------------- |
 | Meta tags, structured data | `discipline/web-ui/seo.md`                  |
-| CSP, XSS prevention        | `general/core/04-security-baseline.md`      |
+| CSP, XSS prevention        | `core/04-security-baseline.md`      |
 | Core Web Vitals            | `discipline/web-ui/performance.md`          |
-| Error tracking             | `general/core/05-observability-baseline.md` |
+| Error tracking             | `core/05-observability-baseline.md` |
 | Form security              | `discipline/web-ui/html.md`                 |
 
 ---
@@ -220,4 +220,4 @@ Sitemap: https://example.com/sitemap.xml
 
 - `vanilla-internal.md` — Base workflow (internal sites)
 - `vanilla-business.md` — For production apps (adds QA gates) [Iteration 3]
-- `../00-index.md` — Lattice router
+- `../README.md` — Lattice router

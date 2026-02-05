@@ -35,7 +35,7 @@ This discipline covers everything needed to build accessible, performant, SEO-fr
 
 This discipline requires:
 
-- `general/core/*` — Universal invariants
+- `core/*` — Universal invariants
 - `lang/javascript/*` — JS patterns (referenced, not duplicated)
 - `lang/css/*` — CSS patterns (referenced, not duplicated)
 - `lang/html/*` — HTML patterns (referenced, not duplicated)
@@ -47,5 +47,5 @@ This discipline requires:
 
 ## See Also
 
-- `../../general/core/` — Core invariants
+- `../../core/` — Core invariants
 - `../../lang/` — Language deep dives

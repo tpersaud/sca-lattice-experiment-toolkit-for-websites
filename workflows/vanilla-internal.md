@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
 | --------------------- | ---------------------------------------- |
 | Form validation       | `discipline/web-ui/html.md`              |
 | Responsive layout     | `discipline/web-ui/css.md`               |
-| Async error handling  | `general/core/01-precision-contracts.md` |
+| Async error handling  | `core/01-precision-contracts.md` |
 | Screen reader support | `discipline/web-ui/accessibility.md`     |
 | Image optimization    | `discipline/web-ui/performance.md`       |
 
@@ -204,6 +204,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 ## See Also
 
-- `../00-index.md` — Lattice router
+- `../README.md` — Lattice router
 - `vanilla-public.md` — For public sites (adds SEO) [Iteration 2]
 - `vanilla-business.md` — For production apps (adds QA) [Iteration 3]
