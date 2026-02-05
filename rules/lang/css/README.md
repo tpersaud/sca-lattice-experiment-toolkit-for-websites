@@ -10,11 +10,17 @@ This folder covers CSS fundamentals that apply to any project using stylesheets 
 
 ## Files
 
-| File | Purpose |
-|------|---------|
-| `architecture.md` | BEM methodology, naming conventions, organization |
-| `responsive.md` | Media queries, container queries, fluid design |
-| `variables.md` | Custom properties, theming, design tokens |
+| File               | Purpose                                           |
+| ------------------ | ------------------------------------------------- |
+| `architecture.md`  | BEM methodology, naming conventions, organization |
+| `responsive.md`    | Media queries, container queries, fluid design    |
+| `variables.md`     | Custom properties, theming, design tokens         |
+| `flexbox.md`       | One-dimensional layout, alignment                 |
+| `grid.md`          | Two-dimensional layout, page structure            |
+| `layout-choice.md` | Grid vs Flexbox decision guide                    |
+| `preprocessors.md` | Sass/SCSS/Less — when to use (and when not to)    |
+| `tailwind.md`      | Utility-first CSS framework                       |
+| `css-in-js.md`     | styled-components, Emotion, vanilla-extract       |
 
 ## Applies To
 
@@ -27,20 +33,19 @@ Any project using CSS:
 
 ## Key Principles
 
-- **Flat BEM** — No native nesting (Safari support)
+- **Prefer vanilla CSS** — Native features first
 - **Mobile-first** — Use `min-width` media queries
 - **Custom properties** — Variables for colors, spacing, typography
 - **No `!important`** — Fix specificity at the source
+- **Grid for 2D, Flexbox for 1D** — See `layout-choice.md`
 
-## CSS-in-JS
+## Preference Order
 
-If using CSS-in-JS (styled-components, Emotion):
+```
+Vanilla CSS > Tailwind > CSS-in-JS
+```
 
-- Architecture patterns still apply (naming, organization)
-- Responsive patterns still apply
-- Variables may use JS instead of custom properties
-
-Document exceptions in project-level rules.
+Use the simplest approach that meets your needs.
 
 ## See Also
 
