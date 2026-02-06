@@ -44,11 +44,18 @@ cs/
 │   ├── recursion/
 │   └── string/
 │
+├── paradigms/              ← Programming paradigm theory
+│   ├── README.md              Paradigm taxonomy
+│   ├── dataflow.md            DAGs, dependency tracking, topological sort
+│   └── declarative.md         Declarative vs imperative, DSLs, declarative UI
+│
 ├── functional/             ← Functional programming
 │   ├── pure-functions.md
+│   ├── higher-order-functions.md  Functions that accept/return functions
 │   ├── composition.md
 │   ├── currying.md
 │   ├── immutability.md
+│   ├── algebraic-data-types.md    Sum types, product types, discriminated unions
 │   └── monads.md
 │
 ├── concurrency/            ← Parallel execution
@@ -83,33 +90,38 @@ cs/
 
 ## Why This Matters
 
-| Concept | Practical Application |
-|---------|----------------------|
-| Complexity | Choose right algorithm for scale |
-| Data Structures | Efficient data organization |
-| Algorithms | Solve problems optimally |
-| Functional | Write predictable, testable code |
-| Concurrency | Handle async operations properly |
-| Memory | Prevent leaks and optimize usage |
+| Concept         | Practical Application                                 |
+| --------------- | ----------------------------------------------------- |
+| Complexity      | Choose right algorithm for scale                      |
+| Data Structures | Efficient data organization                           |
+| Algorithms      | Solve problems optimally                              |
+| Paradigms       | Understand dataflow, declarative, and reactive models |
+| Functional      | Write predictable, testable code                      |
+| Concurrency     | Handle async operations properly                      |
+| Memory          | Prevent leaks and optimize usage                      |
 
 ---
 
 ## Learning Path
 
 ### Foundation
+
 1. **Complexity** — Understand Big-O and analysis
 2. **Data Structures** — Arrays, lists, trees, graphs
 3. **Algorithms** — Sorting, searching, traversal
 
 ### Intermediate
-4. **Functional Programming** — Pure functions, composition
-5. **Concurrency** — Event loop, async patterns
-6. **Memory** — GC, leaks, optimization
+
+4. **Paradigms** — Dataflow, declarative, reactive thinking
+5. **Functional Programming** — Pure functions, HOFs, composition, ADTs
+6. **Concurrency** — Event loop, async patterns
+7. **Memory** — GC, leaks, optimization
 
 ### Advanced
-7. **Architecture** — System design patterns
-8. **Advanced Algorithms** — DP, graph algorithms
-9. **Advanced Data Structures** — B-trees, tries, bloom filters
+
+8. **Architecture** — System design patterns
+9. **Advanced Algorithms** — DP, graph algorithms
+10. **Advanced Data Structures** — B-trees, tries, bloom filters
 
 ---
 
@@ -117,27 +129,27 @@ cs/
 
 ### Complexity Cheat Sheet
 
-| Notation | Name | Growth |
-|----------|------|--------|
-| O(1) | Constant | Fastest |
-| O(log n) | Logarithmic | Fast |
-| O(n) | Linear | Moderate |
-| O(n log n) | Linearithmic | Moderate |
-| O(n²) | Quadratic | Slow |
-| O(2ⁿ) | Exponential | Very slow |
-| O(n!) | Factorial | Slowest |
+| Notation   | Name         | Growth    |
+| ---------- | ------------ | --------- |
+| O(1)       | Constant     | Fastest   |
+| O(log n)   | Logarithmic  | Fast      |
+| O(n)       | Linear       | Moderate  |
+| O(n log n) | Linearithmic | Moderate  |
+| O(n²)      | Quadratic    | Slow      |
+| O(2ⁿ)      | Exponential  | Very slow |
+| O(n!)      | Factorial    | Slowest   |
 
 ### Data Structure Operations
 
-| Structure | Access | Search | Insert | Delete |
-|-----------|--------|--------|--------|--------|
-| Array | O(1) | O(n) | O(n) | O(n) |
-| Linked List | O(n) | O(n) | O(1) | O(1) |
-| Hash Table | N/A | O(1)* | O(1)* | O(1)* |
-| BST | O(log n)* | O(log n)* | O(log n)* | O(log n)* |
-| Heap | O(1) top | O(n) | O(log n) | O(log n) |
+| Structure   | Access     | Search     | Insert     | Delete     |
+| ----------- | ---------- | ---------- | ---------- | ---------- |
+| Array       | O(1)       | O(n)       | O(n)       | O(n)       |
+| Linked List | O(n)       | O(n)       | O(1)       | O(1)       |
+| Hash Table  | N/A        | O(1)\*     | O(1)\*     | O(1)\*     |
+| BST         | O(log n)\* | O(log n)\* | O(log n)\* | O(log n)\* |
+| Heap        | O(1) top   | O(n)       | O(log n)   | O(log n)   |
 
-*Average case
+\*Average case
 
 ---
 
