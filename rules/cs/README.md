@@ -89,11 +89,17 @@ cs/
 │   └── scope.md
 │
 └── architecture/           ← System design
-    ├── hexagonal.md
-    ├── clean-architecture.md
-    ├── event-driven.md
-    ├── cqrs.md
-    └── state-machines.md
+    ├── README.md              Architecture overview, three families
+    ├── state-machines.md      FSM, statecharts, UI state modeling
+    ├── dependency-injection.md IoC, DI containers, composition root
+    ├── event-driven.md        Events, pub/sub, event sourcing
+    ├── clean-architecture.md  Layers, dependency rule, vertical slice
+    ├── hexagonal.md           Ports & adapters, testability
+    ├── onion.md               Domain-centric layers
+    ├── cqrs.md                Command/query separation
+    ├── mvc-mvp-mvvm.md        MVC → MVP → MVVM evolution
+    ├── flux.md                Unidirectional data flow
+    └── micro-frontends.md     Module Federation, runtime composition
 ```
 
 ---
