@@ -16,10 +16,13 @@ tooling/
 │   ├── eslint/              JavaScript/TypeScript linting
 │   ├── prettier/            Code formatting
 │   └── stylelint/           CSS linting
-├── bundlers/             ← Build tools (future)
+├── bundlers/             ← Build tools
 │   ├── vite/
 │   ├── webpack/
 │   └── rollup/
+├── scaffolds/            ← Project scaffolds (composable)
+│   ├── frontend/            Vanilla, Angular, React
+│   └── backend/             Static, Node, Python, etc.
 └── testing/              ← Test frameworks (future)
     ├── multi-language/      Playwright, Selenium
     ├── javascript/          Jest, Vitest, Cypress
@@ -51,11 +54,11 @@ playwright/
 
 ## Tool Categories
 
-| Category | Purpose | Integration Point |
-|----------|---------|-------------------|
-| **Linting** | Code quality | Pre-commit hooks, CI |
-| **Bundlers** | Build optimization | Build stage |
-| **Testing** | Verification | Pre-push hooks, CI |
+| Category     | Purpose            | Integration Point    |
+| ------------ | ------------------ | -------------------- |
+| **Linting**  | Code quality       | Pre-commit hooks, CI |
+| **Bundlers** | Build optimization | Build stage          |
+| **Testing**  | Verification       | Pre-push hooks, CI   |
 
 ## See Also
 

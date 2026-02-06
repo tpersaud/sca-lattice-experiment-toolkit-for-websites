@@ -22,22 +22,30 @@ Modern build tool with fast dev server and optimized production builds.
 
 ### Vanilla (No Framework)
 
+Do NOT use `npm create vite@latest -- --template vanilla` for vanilla projects — it generates demo files that must be cleaned up. Instead, follow the scaffold rule:
+
+→ See `../../scaffolds/frontend/vanilla.md` — creates a manual `package.json` with Vite as a devDependency.
+
+### React
+
+No official CLI exists (CRA is deprecated). Follow the scaffold rule:
+
+→ See `../../scaffolds/frontend/react.md` — creates a manual `package.json` with Vite + `@vitejs/plugin-react`.
+
+### Angular
+
+Angular 17+ uses Vite + esbuild internally. Use the official Angular CLI:
+
+→ See `../../scaffolds/frontend/angular.md` — uses `ng new` with turbo-safe flags.
+
+### Other Frameworks (Vite templates)
+
 ```bash
-# Non-interactive — turbo/agentic safe
-npm create vite@latest my-app -- --template vanilla
-cd my-app
-npm install
-```
-
-> **Turbo mode:** Do NOT run `npm create vite@latest` without `-- --template vanilla` for vanilla projects. The interactive prompts are incompatible with turbo/agentic mode.
-
-### With Framework
-
-```bash
-npm create vite@latest my-app -- --template react-ts
 npm create vite@latest my-app -- --template vue-ts
 npm create vite@latest my-app -- --template svelte-ts
 ```
+
+> **Turbo mode:** Always pass `-- --template <name>` to avoid interactive prompts.
 
 ## Files in This Folder
 

@@ -48,32 +48,47 @@ tooling:
 
 git:
   - general/git/agentic-workflow.md # Full agentic git lifecycle
+
+scaffolds:
+  - tooling/scaffolds/frontend/{detected-frontend}.md # Frontend scaffold
+  - tooling/scaffolds/backend/{detected-backend}.md # Backend scaffold
 ```
+
+---
+
+## Frontend Detection
+
+Identify the frontend approach from the prompt. If not stated, default to **vanilla**.
+
+| Prompt signals                                    | Frontend | Load                                    |
+| ------------------------------------------------- | -------- | --------------------------------------- |
+| "vanilla", "plain HTML", "no framework" (or none) | vanilla  | `tooling/scaffolds/frontend/vanilla.md` |
+| "Angular", "ng"                                   | angular  | `tooling/scaffolds/frontend/angular.md` |
+| "React", "JSX", "TSX"                             | react    | `tooling/scaffolds/frontend/react.md`   |
+
+## Backend Detection
+
+Identify the backend from the prompt. If not stated, default to **static** (no backend).
+
+| Prompt signals                                           | Backend | Load                                  |
+| -------------------------------------------------------- | ------- | ------------------------------------- |
+| "frontend only", "static site", "GitHub Pages" (or none) | static  | `tooling/scaffolds/backend/static.md` |
+| "Express", "Node", "Fastify", "server-side JS"           | node    | `tooling/scaffolds/backend/node.md`   |
+| "Flask", "Django", "FastAPI", "Python backend"           | python  | `tooling/scaffolds/backend/python.md` |
+| "Actix", "Axum", "Rust backend"                          | rust    | `tooling/scaffolds/backend/rust.md`   |
+| "ASP.NET", ".NET", "C# backend"                          | dotnet  | `tooling/scaffolds/backend/dotnet.md` |
 
 ---
 
 ## Project Setup
 
-### Scaffold with Vite
+Follow the detected **frontend scaffold** (`tooling/scaffolds/frontend/{detected}.md`) for:
 
-```bash
-# Non-interactive — turbo/agentic safe
-npm create vite@latest <project-name> -- --template vanilla
-cd <project-name>
-npm install
+- Creating `package.json` (or using the official CLI)
+- Stage-aware dependency additions
+- Running `npm install`
 
-# Add Vitest (pairs with Vite)
-npm install -D vitest
-```
-
-Add to `package.json` scripts:
-
-```json
-"test": "vitest",
-"test:coverage": "vitest --coverage"
-```
-
-> Do NOT run `npm create vite@latest` without `-- --template vanilla`. The interactive prompts are incompatible with turbo/agentic mode.
+Then follow the detected **backend scaffold** (`tooling/scaffolds/backend/{detected}.md`) for any additional server-side setup.
 
 ---
 
