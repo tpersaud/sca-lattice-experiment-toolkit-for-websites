@@ -27,3 +27,9 @@ If you're patching instead of fixing, stop and refactor.
 // ❌ element.style.color = 'red';
 // ✅ element.classList.add('element--error');
 ```
+
+## Git Workflow
+
+Follow `../rules/general/git/agentic-workflow.md` for the full agentic git lifecycle: init → branch per iteration → frequent commits → squash merge → tag milestones.
+
+All vanilla workflows (`vanilla-internal.md`, `vanilla-public.md`, `vanilla-business.md`) load this rule by default.

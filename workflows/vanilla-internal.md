@@ -40,11 +40,30 @@ discipline/web-ui/performance.md   ← Core Web Vitals
 discipline/web-ui/seo.md           ← Not needed (no public indexing)
 ```
 
+### 4. Git (Agentic — Always)
+
+```
+general/git/agentic-workflow.md    ← Full agentic git lifecycle
+```
+
 ---
 
 ## Project Setup
 
+### Scaffold with Vite
+
+```bash
+# Non-interactive — turbo/agentic safe
+npm create vite@latest <project-name> -- --template vanilla
+cd <project-name>
+npm install
+```
+
+> Do NOT run `npm create vite@latest` without `-- --template vanilla`. The interactive prompts are incompatible with turbo/agentic mode.
+
 ### Folder Structure
+
+After scaffolding, organize into this structure:
 
 ```
 project/
@@ -164,6 +183,69 @@ document.addEventListener('DOMContentLoaded', () => {
 
 ---
 
+## Git Lifecycle (Required)
+
+Follow `general/git/agentic-workflow.md` throughout the project:
+
+### 1. Init (before any code)
+
+`git init` → `.gitignore` → `git commit -m "chore: initial project scaffold"`
+
+### 2. Branch per iteration
+
+`git checkout -b iteration/01-<description>`
+
+- One branch per iteration or significant task
+- Agent commits freely on iteration branches
+- Never commit directly to main
+
+### 3. Commit frequently
+
+- Commit after each component, fix, or refactor
+- Use conventional commit messages (feat, fix, refactor, style, chore, docs)
+- Detailed messages on branches — they tell the story
+
+### 4. Squash merge to main
+
+- After user review/approval only
+- `git merge --squash iteration/XX-...` → single summary commit on main
+- Delete the iteration branch after merge
+
+### 5. Tag milestones
+
+- Tag on main after significant iterations: `git tag -a v0.1.0 -m "Milestone: ..."`
+- Tag before deployments
+- Push tags: `git push origin --tags`
+
+---
+
+## Build Order (Vanilla Projects Only)
+
+When building a **vanilla** (no-framework) website, build in this sequence — do NOT skip ahead:
+
+1. **HTML first** — Semantic document structure, all content in markup
+2. **CSS second** — Layout, typography, responsive design via classes
+3. **JavaScript last** — Progressive enhancement for interactivity only
+
+### Vanilla anti-patterns
+
+- ❌ Generating all page content via `document.createElement` chains
+- ❌ Empty `<body>` with a single `<div id="app">` and JS rendering the whole page
+- ❌ Using JS for layout or styling that CSS can handle
+
+### Vanilla correct pattern
+
+- ✅ Full page readable with JS disabled (content lives in HTML)
+- ✅ CSS handles all visual presentation via class toggling
+- ✅ JS enhances — sort, filter, animate — but doesn't create the document structure
+
+> **Scope note:** These rules apply to vanilla HTML/CSS/JS projects only.
+> Framework-based projects (React, Vue, Svelte, etc.) use JS/TS-driven
+> rendering by design — that is correct for those workflows. Future
+> `react-web.md` and similar workflows will have their own build-order rules.
+
+---
+
 ## Development Checklist
 
 ### Before Starting
@@ -192,13 +274,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 ## Quick Reference
 
-| Task                  | Rule File                                |
-| --------------------- | ---------------------------------------- |
-| Form validation       | `discipline/web-ui/html.md`              |
-| Responsive layout     | `discipline/web-ui/css.md`               |
-| Async error handling  | `core/01-precision-contracts.md` |
-| Screen reader support | `discipline/web-ui/accessibility.md`     |
-| Image optimization    | `discipline/web-ui/performance.md`       |
+| Task                  | Rule File                            |
+| --------------------- | ------------------------------------ |
+| Form validation       | `discipline/web-ui/html.md`          |
+| Responsive layout     | `discipline/web-ui/css.md`           |
+| Async error handling  | `core/01-precision-contracts.md`     |
+| Screen reader support | `discipline/web-ui/accessibility.md` |
+| Image optimization    | `discipline/web-ui/performance.md`   |
 
 ---
 

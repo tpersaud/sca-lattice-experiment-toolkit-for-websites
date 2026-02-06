@@ -20,21 +20,31 @@ Modern build tool with fast dev server and optimized production builds.
 
 ## Quick Start
 
-```bash
-# Create new project
-npm create vite@latest my-app -- --template react-ts
+### Vanilla (No Framework)
 
-# Or with specific framework
+```bash
+# Non-interactive — turbo/agentic safe
+npm create vite@latest my-app -- --template vanilla
+cd my-app
+npm install
+```
+
+> **Turbo mode:** Do NOT run `npm create vite@latest` without `-- --template vanilla` for vanilla projects. The interactive prompts are incompatible with turbo/agentic mode.
+
+### With Framework
+
+```bash
+npm create vite@latest my-app -- --template react-ts
 npm create vite@latest my-app -- --template vue-ts
 npm create vite@latest my-app -- --template svelte-ts
 ```
 
 ## Files in This Folder
 
-| File | Purpose |
-|------|---------|
-| `config.md` | vite.config.ts options |
-| `plugins.md` | Plugin ecosystem |
+| File            | Purpose                  |
+| --------------- | ------------------------ |
+| `config.md`     | vite.config.ts options   |
+| `plugins.md`    | Plugin ecosystem         |
 | `frameworks.md` | React, Vue, Svelte setup |
 
 ## Key Concepts

@@ -20,16 +20,20 @@ Rules for browser-based front-end development.
 
 ## Files in This Discipline
 
-| File | Purpose |
-|------|---------|
-| `html.md` | Document structure, forms, validation, semantic markup |
-| `css.md` | Architecture (BEM), responsive design, variables |
-| `javascript.md` | ES modules, browser compatibility, DOM interaction |
-| `accessibility.md` | WCAG 2.2 AA, ARIA, screen readers, keyboard nav |
-| `performance.md` | Core Web Vitals (LCP, INP, CLS), loading strategies |
-| `seo.md` | Meta tags, structured data, technical SEO |
+| File               | Purpose                                                |
+| ------------------ | ------------------------------------------------------ |
+| `html.md`          | Document structure, forms, validation, semantic markup |
+| `css.md`           | Architecture (BEM), responsive design, variables       |
+| `javascript.md`    | ES modules, browser compatibility, DOM interaction     |
+| `accessibility.md` | WCAG 2.2 AA, ARIA, screen readers, keyboard nav        |
+| `performance.md`   | Core Web Vitals (LCP, INP, CLS), loading strategies    |
+| `seo.md`           | Meta tags, structured data, technical SEO              |
 
 ---
+
+## Build Order
+
+> **Agent directive (vanilla projects):** Build the page in load-order sequence. Complete HTML structure before writing CSS. Complete CSS before writing JS. JavaScript enhances existing markup — it does not replace it. This does not apply to framework projects (React, Vue, etc.) where component-driven rendering is expected.
 
 ## Load Order
 
