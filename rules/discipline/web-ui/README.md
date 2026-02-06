@@ -10,15 +10,21 @@ This discipline covers everything needed to build accessible, performant, SEO-fr
 
 ## Files
 
-| File | Purpose |
-|------|---------|
-| `_index.md` | Discipline router, load order, dependencies |
-| `html.md` | Document structure, forms, validation |
-| `css.md` | BEM architecture, responsive design, variables |
-| `javascript.md` | ES modules, DOM interaction, compatibility |
-| `accessibility.md` | WCAG 2.2 AA, ARIA, screen readers |
-| `performance.md` | Core Web Vitals, image optimization |
-| `seo.md` | Meta tags, structured data, technical SEO |
+| File               | Purpose                                        |
+| ------------------ | ---------------------------------------------- |
+| `_index.md`        | Discipline router, load order, dependencies    |
+| `html.md`          | Document structure, forms, validation          |
+| `css.md`           | BEM architecture, responsive design, variables |
+| `javascript.md`    | ES modules, DOM interaction, compatibility     |
+| `accessibility.md` | WCAG 2.2 AA, ARIA, screen readers              |
+| `performance.md`   | Core Web Vitals, image optimization            |
+| `seo.md`           | Meta tags, structured data, technical SEO      |
+
+### Framework Subdisciplines
+
+| Directory  | Purpose                                   |
+| ---------- | ----------------------------------------- |
+| `angular/` | Angular 15–19+ rules, patterns, playbooks |
 
 ## Load Order
 
