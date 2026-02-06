@@ -27,6 +27,13 @@ Git workflow patterns for AI-assisted development sessions.
 - Before any code is written
 - After folder structure is created
 
+### Where to Initialize
+
+- **Only in the project root** — the directory containing `package.json` (or equivalent)
+- Never init a repo in IDE config directories (`.windsurf/`, `.vscode/`, etc.)
+- Never init a repo in the lattice/docs directory
+- If the project is nested inside a workspace, init in the project folder, not the workspace root
+
 ### Init Sequence
 
 ```bash
@@ -558,6 +565,7 @@ git log --oneline -5  # Review recent commits
 
 ### Before First Code
 
+- [ ] Git repo is in the project root (not in .windsurf/ or other config dirs)
 - [ ] Initialize git repo
 - [ ] Create .gitignore
 - [ ] Initial commit with scaffold

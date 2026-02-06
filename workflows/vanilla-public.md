@@ -17,6 +17,22 @@ This workflow extends `vanilla-internal.md` with additional requirements for pub
 
 ---
 
+## Stage Detection
+
+Identify the target stage from the prompt. If not stated, default to **MVP (01)**.
+
+| Prompt signals                                      | Stage      | Load                       |
+| --------------------------------------------------- | ---------- | -------------------------- |
+| "prototype", "experiment", "spike"                  | 00-sandbox | No stage rules             |
+| "MVP", "prove concept", "demo" (or no signal)       | 01-mvp     | `general/stage/01-mvp/*`   |
+| "internal testing", "dogfood", "alpha"              | 02-alpha   | `general/stage/02-alpha/*` |
+| "beta", "limited users", "release candidate"        | 03-beta    | `general/stage/03-beta/*`  |
+| "production", "production-ready", "GA", "all users" | 04-prod    | `general/stage/04-prod/*`  |
+
+The detected stage determines which `general/stage/{stage}/*` rules to load **in addition to** the base rules listed below.
+
+---
+
 ## Rules to Load
 
 Load these rules in order:
@@ -47,6 +63,20 @@ discipline/web-ui/seo.md                ← Meta tags, structured data (REQUIRED
 
 ```
 general/git/agentic-workflow.md          ← Full agentic git lifecycle
+```
+
+### 4. Testing (Always)
+
+```
+general/testing/README.md                ← Testing strategy, Vitest quick-start
+general/testing/unit.md                  ← Unit test patterns (AAA)
+general/testing/organization.md          ← File structure, naming, coverage
+```
+
+### 5. Stage (Based on Detection)
+
+```
+general/stage/{detected-stage}/*         ← Requirements for target stage
 ```
 
 ---
@@ -115,6 +145,16 @@ if (userConsent.analytics) {
 npm create vite@latest <project-name> -- --template vanilla
 cd <project-name>
 npm install
+
+# Add Vitest (pairs with Vite)
+npm install -D vitest
+```
+
+Add to `package.json` scripts:
+
+```json
+"test": "vitest",
+"test:coverage": "vitest --coverage"
 ```
 
 > Do NOT run `npm create vite@latest` without `-- --template vanilla`. The interactive prompts are incompatible with turbo/agentic mode.
