@@ -56,14 +56,14 @@ function startPolling() {
 function createHandler() {
   const largeData = new Array(1000000);
   return () => {
-    console.log(largeData.length);  // Holds largeData forever
+    console.log(largeData.length); // Holds largeData forever
   };
 }
 
 // ✅ Fixed — only keep what's needed
 function createHandler() {
   const largeData = new Array(1000000);
-  const length = largeData.length;  // Extract needed value
+  const length = largeData.length; // Extract needed value
   return () => {
     console.log(length);
   };
@@ -78,14 +78,14 @@ const elements = [];
 function addElement() {
   const el = document.createElement('div');
   document.body.appendChild(el);
-  elements.push(el);  // Keeps reference even after removal
+  elements.push(el); // Keeps reference even after removal
 }
 
 // ✅ Fixed — use WeakRef or clean up
 function removeElement(el) {
   document.body.removeChild(el);
   const index = elements.indexOf(el);
-  elements.splice(index, 1);  // Remove reference
+  elements.splice(index, 1); // Remove reference
 }
 ```
 
@@ -94,11 +94,11 @@ function removeElement(el) {
 ```javascript
 // ❌ Leak — accidental global
 function process() {
-  data = fetchData();  // Missing 'const' — creates global!
+  data = fetchData(); // Missing 'const' — creates global!
 }
 
 // ✅ Fixed — use 'use strict' or proper declaration
-'use strict';
+('use strict');
 function process() {
   const data = fetchData();
 }
@@ -111,7 +111,7 @@ function process() {
 const cache = new Map();
 function getValue(key) {
   if (!cache.has(key)) {
-    cache.set(key, compute(key));  // Grows forever!
+    cache.set(key, compute(key)); // Grows forever!
   }
   return cache.get(key);
 }
@@ -126,7 +126,7 @@ class LRUCache {
     const value = this.cache.get(key);
     if (value) {
       this.cache.delete(key);
-      this.cache.set(key, value);  // Move to end
+      this.cache.set(key, value); // Move to end
     }
     return value;
   }
@@ -151,13 +151,13 @@ Allow GC when no other references exist.
 const cache = new Map();
 let obj = { data: 'large' };
 cache.set(obj, 'cached');
-obj = null;  // Object still in cache!
+obj = null; // Object still in cache!
 
 // WeakMap — allows GC
 const cache = new WeakMap();
 let obj = { data: 'large' };
 cache.set(obj, 'cached');
-obj = null;  // Object can be GC'd, entry removed
+obj = null; // Object can be GC'd, entry removed
 ```
 
 ---
@@ -196,3 +196,4 @@ node --inspect app.js
 
 - `garbage-collection.md` — How GC works
 - `../concurrency/event-loop.md` — Event handling
+- `../reactive/hot-cold.md` — Subscription leaks in reactive streams

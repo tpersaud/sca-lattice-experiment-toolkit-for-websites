@@ -49,6 +49,16 @@ cs/
 │   ├── dataflow.md            DAGs, dependency tracking, topological sort
 │   └── declarative.md         Declarative vs imperative, DSLs, declarative UI
 │
+├── reactive/               ← Reactive programming theory
+│   ├── README.md              Reactive overview, FRP, stream vs signal families
+│   ├── streams.md             Data over time, next/error/complete, marble diagrams
+│   ├── push-pull.md           Push vs pull, Iterator ↔ Observable duality
+│   ├── hot-cold.md            Hot vs cold sources, multicasting, replay
+│   ├── backpressure.md        Producer/consumer speed mismatch strategies
+│   ├── operators.md           Operator categories, composition on streams
+│   ├── testing-streams.md     Marble testing, virtual time, stream assertions
+│   └── signals.md             Fine-grained reactivity, DAGs, glitch-free
+│
 ├── functional/             ← Functional programming
 │   ├── pure-functions.md
 │   ├── higher-order-functions.md  Functions that accept/return functions
@@ -96,6 +106,7 @@ cs/
 | Data Structures | Efficient data organization                           |
 | Algorithms      | Solve problems optimally                              |
 | Paradigms       | Understand dataflow, declarative, and reactive models |
+| Reactive        | Master streams, signals, and change propagation       |
 | Functional      | Write predictable, testable code                      |
 | Concurrency     | Handle async operations properly                      |
 | Memory          | Prevent leaks and optimize usage                      |
@@ -113,15 +124,16 @@ cs/
 ### Intermediate
 
 4. **Paradigms** — Dataflow, declarative, reactive thinking
-5. **Functional Programming** — Pure functions, HOFs, composition, ADTs
-6. **Concurrency** — Event loop, async patterns
-7. **Memory** — GC, leaks, optimization
+5. **Reactive Programming** — Streams, signals, operators, backpressure
+6. **Functional Programming** — Pure functions, HOFs, composition, ADTs
+7. **Concurrency** — Event loop, async patterns
+8. **Memory** — GC, leaks, optimization
 
 ### Advanced
 
-8. **Architecture** — System design patterns
-9. **Advanced Algorithms** — DP, graph algorithms
-10. **Advanced Data Structures** — B-trees, tries, bloom filters
+9. **Architecture** — System design patterns
+10. **Advanced Algorithms** — DP, graph algorithms
+11. **Advanced Data Structures** — B-trees, tries, bloom filters
 
 ---
 

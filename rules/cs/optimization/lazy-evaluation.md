@@ -11,7 +11,7 @@ Defer computation until the result is needed.
 
 ```javascript
 // Eager — computes all, even if unused
-const allSquares = numbers.map(n => n * n);
+const allSquares = numbers.map((n) => n * n);
 const firstThree = allSquares.slice(0, 3);
 
 // Lazy — computes only what's needed
@@ -31,13 +31,13 @@ const iter = squares(numbers);
 ```javascript
 function* range(start, end) {
   for (let i = start; i <= end; i++) {
-    yield i;  // Produces value only when requested
+    yield i; // Produces value only when requested
   }
 }
 
 // Lazy — generates on demand
 for (const n of range(1, 1000000)) {
-  if (n > 5) break;  // Only generated 6 values!
+  if (n > 5) break; // Only generated 6 values!
 }
 
 // Infinite sequences
@@ -57,20 +57,20 @@ const first10 = [...take(naturals(), 10)];
 class User {
   constructor(id) {
     this.id = id;
-    this._profile = null;  // Not loaded yet
+    this._profile = null; // Not loaded yet
   }
 
   get profile() {
     if (!this._profile) {
-      this._profile = loadProfile(this.id);  // Load on first access
+      this._profile = loadProfile(this.id); // Load on first access
     }
     return this._profile;
   }
 }
 
-const user = new User(1);  // No profile loaded
-console.log(user.profile);  // NOW it loads
-console.log(user.profile);  // Cached
+const user = new User(1); // No profile loaded
+console.log(user.profile); // NOW it loads
+console.log(user.profile); // Cached
 ```
 
 ---
@@ -91,8 +91,8 @@ function getInstance() {
 const heavyModule = {
   _data: null,
   get data() {
-    return this._data ??= loadHeavyData();
-  }
+    return (this._data ??= loadHeavyData());
+  },
 };
 ```
 
@@ -164,10 +164,10 @@ class LazyArray {
 const result = new LazyArray(function* () {
   for (let i = 1; i <= 1000000; i++) yield i;
 })
-  .map(x => x * 2)
-  .filter(x => x % 3 === 0)
+  .map((x) => x * 2)
+  .filter((x) => x % 3 === 0)
   .take(5)
-  .toArray();  // Only now computes, stops early
+  .toArray(); // Only now computes, stops early
 ```
 
 ---
@@ -184,3 +184,4 @@ const result = new LazyArray(function* () {
 
 - `memoization.md` — Cache computed values
 - `../concurrency/async-patterns.md` — Lazy async
+- `../reactive/hot-cold.md` — Cold observables are lazy; hot are eager

@@ -64,7 +64,7 @@ class EventEmitter {
   }
 
   emit<T>(event: string, data: T): void {
-    this.events.get(event)?.forEach(handler => {
+    this.events.get(event)?.forEach((handler) => {
       try {
         handler(data);
       } catch (error) {
@@ -100,7 +100,7 @@ interface Events {
   'user:login': { userId: string; timestamp: Date };
   'user:logout': { userId: string };
   'message:received': { from: string; content: string };
-  'error': Error;
+  error: Error;
 }
 
 class TypedEventEmitter<T extends Record<string, unknown>> {
@@ -119,7 +119,7 @@ class TypedEventEmitter<T extends Record<string, unknown>> {
   }
 
   emit<K extends keyof T>(event: K, data: T[K]): void {
-    this.events.get(event)?.forEach(handler => handler(data));
+    this.events.get(event)?.forEach((handler) => handler(data));
   }
 }
 
@@ -147,7 +147,7 @@ class Store<S, A> {
 
   constructor(
     private reducer: Reducer<S, A>,
-    initialState: S
+    initialState: S,
   ) {
     this.state = initialState;
   }
@@ -158,7 +158,7 @@ class Store<S, A> {
 
   dispatch(action: A): void {
     this.state = this.reducer(this.state, action);
-    this.listeners.forEach(listener => listener());
+    this.listeners.forEach((listener) => listener());
   }
 
   subscribe(listener: Listener): () => void {
@@ -172,7 +172,7 @@ interface State {
   count: number;
 }
 
-type Action = 
+type Action =
   | { type: 'INCREMENT' }
   | { type: 'DECREMENT' }
   | { type: 'SET'; payload: number };
@@ -226,14 +226,14 @@ class Observable<T> {
   }
 
   private notify(): void {
-    this.observers.forEach(observer => observer(this.value));
+    this.observers.forEach((observer) => observer(this.value));
   }
 }
 
 // Usage
 const count = new Observable(0);
 
-count.subscribe(value => {
+count.subscribe((value) => {
   console.log('Count is now:', value);
 });
 
@@ -258,7 +258,7 @@ class DOMObserver {
       this.observers.set(event, new Set());
       // Attach actual DOM listener once per event type
       this.element.addEventListener(event, (e) => {
-        this.observers.get(event)?.forEach(h => h(e));
+        this.observers.get(event)?.forEach((h) => h(e));
       });
     }
     this.observers.get(event)!.add(handler);
@@ -290,7 +290,7 @@ function useObservable<T>(observable: Observable<T>): T {
 // Usage in component
 function Counter() {
   const count = useObservable(countObservable);
-  
+
   return (
     <div>
       <p>Count: {count}</p>
@@ -338,13 +338,13 @@ class WeakObservable<T> {
 // ✅ Batch notifications
 class BatchedObservable<T> {
   private pending = false;
-  
+
   private notify(): void {
     if (this.pending) return;
     this.pending = true;
     queueMicrotask(() => {
       this.pending = false;
-      this.observers.forEach(o => o(this.value));
+      this.observers.forEach((o) => o(this.value));
     });
   }
 }
@@ -364,3 +364,4 @@ class BatchedObservable<T> {
 
 - `../creational/singleton.md` — Event bus often singleton
 - `strategy.md` — Swap notification strategies
+- `../../cs/reactive/README.md` — Reactive programming extends Observer with operators + lifecycle

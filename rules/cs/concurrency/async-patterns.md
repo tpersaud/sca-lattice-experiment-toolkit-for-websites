@@ -26,7 +26,7 @@ async function fetchData() {
     return data;
   } catch (error) {
     console.error('Failed:', error);
-    throw error;  // Re-throw or handle
+    throw error; // Re-throw or handle
   }
 }
 
@@ -95,7 +95,7 @@ const fastest = await Promise.race([
 async function fetchWithTimeout(url, ms) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), ms);
-  
+
   try {
     const response = await fetch(url, { signal: controller.signal });
     return response;
@@ -138,26 +138,26 @@ async function processSequentially(items) {
 async function mapWithConcurrency(items, fn, limit) {
   const results = [];
   const executing = [];
-  
+
   for (const item of items) {
-    const promise = fn(item).then(result => {
+    const promise = fn(item).then((result) => {
       executing.splice(executing.indexOf(promise), 1);
       return result;
     });
-    
+
     results.push(promise);
     executing.push(promise);
-    
+
     if (executing.length >= limit) {
       await Promise.race(executing);
     }
   }
-  
+
   return Promise.all(results);
 }
 
 // Usage
-await mapWithConcurrency(urls, fetch, 5);  // Max 5 concurrent
+await mapWithConcurrency(urls, fetch, 5); // Max 5 concurrent
 ```
 
 ---
@@ -171,7 +171,7 @@ async function retry(fn, maxAttempts = 3, delay = 1000) {
       return await fn();
     } catch (error) {
       if (attempt === maxAttempts) throw error;
-      await new Promise(r => setTimeout(r, delay * attempt));
+      await new Promise((r) => setTimeout(r, delay * attempt));
     }
   }
 }
@@ -187,10 +187,10 @@ await retry(() => fetch('/api/flaky'), 3, 1000);
 function debounceAsync(fn, ms) {
   let timeoutId;
   let pending;
-  
+
   return async function (...args) {
     clearTimeout(timeoutId);
-    
+
     return new Promise((resolve, reject) => {
       timeoutId = setTimeout(async () => {
         try {
@@ -212,3 +212,4 @@ const debouncedSearch = debounceAsync(searchAPI, 300);
 
 - `event-loop.md` — How async works
 - `parallelism.md` — True parallelism
+- `../reactive/push-pull.md` — Push vs pull async models

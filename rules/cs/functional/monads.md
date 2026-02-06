@@ -7,6 +7,7 @@ Chainable containers that handle context (null, async, errors).
 ## What's a Monad?
 
 A monad is a design pattern that:
+
 1. **Wraps a value** in a context
 2. **Provides `map`** to transform the value
 3. **Provides `flatMap`/`chain`** to chain operations
@@ -20,13 +21,13 @@ A monad is a design pattern that:
 const promise = Promise.resolve(5);
 
 // map (then) transforms value
-promise.then(x => x * 2);  // Promise<10>
+promise.then((x) => x * 2); // Promise<10>
 
 // flatMap (then with Promise return) chains
 promise
-  .then(x => fetchUser(x))      // Returns Promise
-  .then(user => fetchOrders(user.id))  // Chains
-  .then(orders => orders.length);
+  .then((x) => fetchUser(x)) // Returns Promise
+  .then((user) => fetchOrders(user.id)) // Chains
+  .then((orders) => orders.length);
 ```
 
 ---
@@ -74,8 +75,8 @@ const city = user && user.address && user.address.city;
 
 // With Maybe — clean chain
 const city = Maybe.of(user)
-  .map(u => u.address)
-  .map(a => a.city)
+  .map((u) => u.address)
+  .map((a) => a.city)
   .getOrElse('Unknown');
 ```
 
@@ -92,8 +93,12 @@ class Either {
     this.isRight = isRight;
   }
 
-  static right(value) { return new Either(value, true); }
-  static left(value) { return new Either(value, false); }
+  static right(value) {
+    return new Either(value, true);
+  }
+  static left(value) {
+    return new Either(value, false);
+  }
 
   map(fn) {
     return this.isRight ? Either.right(fn(this.value)) : this;
@@ -125,10 +130,10 @@ function validateUser(data) {
 
 const result = parseJSON('{"name": "Alice", "email": "a@b.com"}')
   .flatMap(validateUser)
-  .map(user => user.name.toUpperCase())
+  .map((user) => user.name.toUpperCase())
   .fold(
-    error => `Error: ${error}`,
-    name => `Welcome, ${name}!`
+    (error) => `Error: ${error}`,
+    (name) => `Welcome, ${name}!`,
   );
 ```
 
@@ -140,10 +145,10 @@ const result = parseJSON('{"name": "Alice", "email": "a@b.com"}')
 const arr = [1, 2, 3];
 
 // map
-arr.map(x => x * 2);  // [2, 4, 6]
+arr.map((x) => x * 2); // [2, 4, 6]
 
 // flatMap
-arr.flatMap(x => [x, x * 2]);  // [1, 2, 2, 4, 3, 6]
+arr.flatMap((x) => [x, x * 2]); // [1, 2, 2, 4, 3, 6]
 ```
 
 ---
@@ -160,9 +165,7 @@ const city = user?.address?.city ?? 'Unknown';
 ### Result Type Pattern
 
 ```typescript
-type Result<T, E> = 
-  | { ok: true; value: T }
-  | { ok: false; error: E };
+type Result<T, E> = { ok: true; value: T } | { ok: false; error: E };
 
 function divide(a: number, b: number): Result<number, string> {
   if (b === 0) return { ok: false, error: 'Division by zero' };
@@ -191,3 +194,4 @@ if (result.ok) {
 
 - `composition.md` — Monads enable composition
 - `pure-functions.md` — Functions in monad chains
+- `../reactive/streams.md` — Observable is monadic (map, flatMap/switchMap)
