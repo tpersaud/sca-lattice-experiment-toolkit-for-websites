@@ -95,6 +95,8 @@ Identify the frontend approach from the prompt. If not stated, default to **vani
 | "Angular", "ng"                                   | angular  | `tooling/scaffolds/frontend/angular.md` |
 | "React", "JSX", "TSX"                             | react    | `tooling/scaffolds/frontend/react.md`   |
 
+> **Framework redirect:** If the project uses Angular, switch to `angular-internal.md`. If it uses React, switch to `react-internal.md`. Those workflows load framework-specific discipline rules, folder structures, and checklists.
+
 ## Backend Detection
 
 Identify the backend from the prompt. If not stated, default to **static** (no backend).
