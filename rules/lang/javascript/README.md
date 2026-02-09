@@ -10,12 +10,15 @@ This folder covers JavaScript **runtime behavior** — patterns that apply regar
 
 ## Files
 
-| File                 | Purpose                                      |
-| -------------------- | -------------------------------------------- |
-| `esm.md`             | ES Modules (import/export, dynamic imports)  |
-| `async.md`           | Promises, async/await, concurrency patterns  |
-| `data-structures.md` | Arrays, objects, Maps, Sets, WeakMaps        |
-| `workers.md`         | Web Workers, shared workers, service workers |
+| File                   | Purpose                                                   |
+| ---------------------- | --------------------------------------------------------- |
+| `esm.md`               | ES Modules (import/export, dynamic imports)               |
+| `async.md`             | Promises, async/await, concurrency patterns               |
+| `data-structures.md`   | Arrays, objects, Maps, Sets, WeakMaps                     |
+| `workers.md`           | Web Workers, shared workers, service workers              |
+| `reactive-overview.md` | Reactive JS landscape — streams vs signals decision guide |
+| `rxjs.md`              | RxJS library (Observables, operators, patterns)           |
+| `mobx.md`              | MobX library (observable state, computed, actions)        |
 
 ## Applies To
 
@@ -70,6 +73,8 @@ Always commit your lock file:
 - **Async/await over callbacks** — Cleaner error handling
 - **Built-in data structures** — Use Map/Set when appropriate
 - **Web Workers for heavy computation** — Keep main thread responsive
+- **RxJS for complex async** — Use when Promises aren't enough (multi-stream coordination, cancellation, backpressure)
+- **MobX for auto-tracked state** — Use when you want signal-style reactivity with OOP patterns
 - **Lock files committed** — Reproducible builds
 
 ## See Also

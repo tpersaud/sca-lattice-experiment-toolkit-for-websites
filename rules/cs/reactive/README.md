@@ -37,13 +37,13 @@ Fine-grained reactive values with automatic dependency tracking. Dependents reco
 
 ### Comparison
 
-| Aspect | Streams | Signals |
-|--------|---------|---------|
-| **Timing** | Asynchronous | Synchronous |
-| **Current value** | May not have one | Always have one |
-| **Subscription** | Manual subscribe/unsubscribe | Automatic dependency tracking |
-| **Granularity** | Coarse (entire stream) | Fine-grained (individual values) |
-| **Use case** | Events, HTTP, WebSockets | UI state, derived computations |
+| Aspect            | Streams                      | Signals                          |
+| ----------------- | ---------------------------- | -------------------------------- |
+| **Timing**        | Asynchronous                 | Synchronous                      |
+| **Current value** | May not have one             | Always have one                  |
+| **Subscription**  | Manual subscribe/unsubscribe | Automatic dependency tracking    |
+| **Granularity**   | Coarse (entire stream)       | Fine-grained (individual values) |
+| **Use case**      | Events, HTTP, WebSockets     | UI state, derived computations   |
 
 ---
 
@@ -58,12 +58,11 @@ FRP combines reactive propagation with functional programming:
 
 ```javascript
 // FRP in practice — pure, composable, declarative
-const activeUsers$ = users$
-  .pipe(
-    map(users => users.filter(u => u.active)),
-    distinctUntilChanged(arrayEquals),
-    shareReplay(1)
-  );
+const activeUsers$ = users$.pipe(
+  map((users) => users.filter((u) => u.active)),
+  distinctUntilChanged(arrayEquals),
+  shareReplay(1),
+);
 // Declare the relationship once — updates propagate automatically
 ```
 
@@ -73,32 +72,35 @@ const activeUsers$ = users$
 
 The Observer pattern (Subject/Observer) is the **foundation**. Reactive programming extends it with:
 
-| Observer Pattern | Reactive Programming |
-|-----------------|---------------------|
+| Observer Pattern     | Reactive Programming        |
+| -------------------- | --------------------------- |
 | Simple notify/update | Operators transform streams |
-| No lifecycle | Complete/error channels |
-| Manual wiring | Declarative composition |
-| No backpressure | Backpressure strategies |
-| Synchronous notify | Schedulers control timing |
+| No lifecycle         | Complete/error channels     |
+| Manual wiring        | Declarative composition     |
+| No backpressure      | Backpressure strategies     |
+| Synchronous notify   | Schedulers control timing   |
 
 ---
 
 ## Files in This Section
 
-| File | Topic |
-|------|-------|
-| `streams.md` | Data over time, next/error/complete, marble diagrams |
-| `push-pull.md` | Push vs pull models, Iterator ↔ Observable duality |
-| `hot-cold.md` | Hot vs cold sources, multicasting, replay |
-| `backpressure.md` | Producer/consumer speed mismatch strategies |
-| `operators.md` | Operator categories, composition on streams |
-| `testing-streams.md` | Marble testing, virtual time, stream assertions |
-| `signals.md` | Fine-grained reactivity, DAGs, glitch-free propagation |
+| File                 | Topic                                                  |
+| -------------------- | ------------------------------------------------------ |
+| `streams.md`         | Data over time, next/error/complete, marble diagrams   |
+| `push-pull.md`       | Push vs pull models, Iterator ↔ Observable duality     |
+| `hot-cold.md`        | Hot vs cold sources, multicasting, replay              |
+| `backpressure.md`    | Producer/consumer speed mismatch strategies            |
+| `operators.md`       | Operator categories, composition on streams            |
+| `testing-streams.md` | Marble testing, virtual time, stream assertions        |
+| `signals.md`         | Fine-grained reactivity, DAGs, glitch-free propagation |
 
 ---
 
 ## See Also
 
+- `../../lang/javascript/reactive-overview.md` — JS reactive library landscape (streams vs signals decision guide)
+- `../../lang/javascript/rxjs.md` — RxJS library API and patterns (JS implementation of streams)
+- `../../lang/javascript/mobx.md` — MobX library API and patterns (JS implementation of signals)
 - `../functional/` — FRP builds on functional programming
 - `../functional/higher-order-functions.md` — Operators are HOFs on streams
 - `../concurrency/` — Async execution models

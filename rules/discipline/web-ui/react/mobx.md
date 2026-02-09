@@ -2,7 +2,7 @@
 
 Observable state, actions, computed values, reactions, and mobx-react-lite integration.
 
-→ `patterns/behavioral/observer.md`, `cs/reactive/signals.md`
+→ `lang/javascript/mobx.md` (framework-agnostic API reference), `patterns/behavioral/observer.md`, `cs/reactive/signals.md`
 
 ---
 
@@ -15,6 +15,7 @@ Observable state, actions, computed values, reactions, and mobx-react-lite integ
 - Rapid prototyping (less boilerplate than Redux)
 
 **Don't use MobX when:**
+
 - Team prefers functional patterns (use Zustand/Redux)
 - App is simple (useState/Context is enough)
 - Need time-travel debugging (Redux is better)
@@ -32,13 +33,13 @@ Observable State ─── Actions ──→ State Changes
                     └──→ Reactions (autorun, observer)
 ```
 
-| Concept | Purpose | Analogy |
-|---------|---------|---------|
-| **Observable** | Trackable state | Angular Signal / RxJS BehaviorSubject |
-| **Action** | State mutation (only way to change state) | NgRx action + reducer combined |
-| **Computed** | Derived value (auto-cached) | Angular computed signal / createSelector |
-| **Reaction** | Side effect on state change | RxJS subscribe / useEffect |
-| **Observer** | React component that re-renders on observable changes | Async pipe |
+| Concept        | Purpose                                               | Analogy                                  |
+| -------------- | ----------------------------------------------------- | ---------------------------------------- |
+| **Observable** | Trackable state                                       | Angular Signal / RxJS BehaviorSubject    |
+| **Action**     | State mutation (only way to change state)             | NgRx action + reducer combined           |
+| **Computed**   | Derived value (auto-cached)                           | Angular computed signal / createSelector |
+| **Reaction**   | Side effect on state change                           | RxJS subscribe / useEffect               |
+| **Observer**   | React component that re-renders on observable changes | Async pipe                               |
 
 ---
 
@@ -68,13 +69,13 @@ class UserStore {
   // Computed (getter) — auto-cached, recalculates only when dependencies change
   get filteredUsers(): User[] {
     if (!this.filter) return this.users;
-    return this.users.filter(u =>
+    return this.users.filter((u) =>
       u.name.toLowerCase().includes(this.filter.toLowerCase()),
     );
   }
 
   get selectedUser(): User | undefined {
-    return this.users.find(u => u.id === this.selectedUserId);
+    return this.users.find((u) => u.id === this.selectedUserId);
   }
 
   get userCount(): number {
@@ -95,7 +96,7 @@ class UserStore {
   }
 
   removeUser(id: string): void {
-    this.users = this.users.filter(u => u.id !== id);
+    this.users = this.users.filter((u) => u.id !== id);
   }
 
   // Async action — use runInAction for state updates after await
@@ -140,7 +141,7 @@ class TodoStore {
   }
 
   get completedCount(): number {
-    return this.todos.filter(t => t.completed).length;
+    return this.todos.filter((t) => t.completed).length;
   }
 
   addTodo(text: string): void {
@@ -148,7 +149,7 @@ class TodoStore {
   }
 
   toggleTodo(id: string): void {
-    const todo = this.todos.find(t => t.id === id);
+    const todo = this.todos.find((t) => t.id === id);
     if (todo) todo.completed = !todo.completed;
   }
 }
@@ -173,7 +174,7 @@ const UserList = observer(function UserList() {
 
   return (
     <ul>
-      {store.filteredUsers.map(user => (
+      {store.filteredUsers.map((user) => (
         <UserItem key={user.id} user={user} />
       ))}
     </ul>
@@ -182,6 +183,7 @@ const UserList = observer(function UserList() {
 ```
 
 **Rules:**
+
 - Wrap any component that reads observables with `observer`
 - `observer` creates fine-grained subscriptions — only re-renders when read observables change
 - Forgetting `observer` means component won't react to state changes
@@ -203,7 +205,8 @@ function UserStoreProvider({ children }: { children: React.ReactNode }) {
 
 function useUserStore(): UserStore {
   const store = useContext(UserStoreContext);
-  if (!store) throw new Error('useUserStore must be used within UserStoreProvider');
+  if (!store)
+    throw new Error('useUserStore must be used within UserStoreProvider');
   return store;
 }
 ```
@@ -232,8 +235,11 @@ const FormComponent = observer(function FormComponent() {
 
   return (
     <form>
-      <input value={form.name} onChange={e => form.setName(e.target.value)} />
-      <input value={form.email} onChange={e => form.setEmail(e.target.value)} />
+      <input value={form.name} onChange={(e) => form.setName(e.target.value)} />
+      <input
+        value={form.email}
+        onChange={(e) => form.setEmail(e.target.value)}
+      />
       <button disabled={!form.isValid}>Submit</button>
     </form>
   );
@@ -268,8 +274,9 @@ Runs only when a specific tracked value changes:
 import { reaction } from 'mobx';
 
 const dispose = reaction(
-  () => store.selectedUserId,  // Data function — what to track
-  (userId, previousUserId) => { // Effect function — what to do
+  () => store.selectedUserId, // Data function — what to track
+  (userId, previousUserId) => {
+    // Effect function — what to do
     if (userId) {
       analytics.track('user_selected', { userId });
     }
@@ -320,20 +327,20 @@ const UserWatcher = observer(function UserWatcher() {
 
 ## MobX vs Redux Decision Matrix
 
-| Criteria | MobX | Redux (RTK) |
-|----------|------|-------------|
-| **Mental model** | Mutable, observable | Immutable, action → reducer |
-| **Boilerplate** | Low | Medium (RTK reduces it) |
-| **Learning curve** | Low (familiar to OOP devs) | Medium |
-| **Derived state** | Computed (auto-tracked) | createSelector (manual deps) |
-| **Async** | runInAction / flow | createAsyncThunk / RTK Query |
-| **DevTools** | MobX DevTools (less mature) | Redux DevTools (excellent) |
-| **Time travel** | Limited | Built-in |
-| **Performance** | Fine-grained (per-observable) | Selector-based |
-| **Bundle size** | ~15kb | ~10kb (RTK) |
-| **Predictability** | Implicit tracking (magic) | Explicit data flow |
-| **Migration from Angular** | Familiar (observable pattern) | Different paradigm |
-| **Best for** | Rapid dev, OOP teams, complex derived state | Large teams, auditability, strict patterns |
+| Criteria                   | MobX                                        | Redux (RTK)                                |
+| -------------------------- | ------------------------------------------- | ------------------------------------------ |
+| **Mental model**           | Mutable, observable                         | Immutable, action → reducer                |
+| **Boilerplate**            | Low                                         | Medium (RTK reduces it)                    |
+| **Learning curve**         | Low (familiar to OOP devs)                  | Medium                                     |
+| **Derived state**          | Computed (auto-tracked)                     | createSelector (manual deps)               |
+| **Async**                  | runInAction / flow                          | createAsyncThunk / RTK Query               |
+| **DevTools**               | MobX DevTools (less mature)                 | Redux DevTools (excellent)                 |
+| **Time travel**            | Limited                                     | Built-in                                   |
+| **Performance**            | Fine-grained (per-observable)               | Selector-based                             |
+| **Bundle size**            | ~15kb                                       | ~10kb (RTK)                                |
+| **Predictability**         | Implicit tracking (magic)                   | Explicit data flow                         |
+| **Migration from Angular** | Familiar (observable pattern)               | Different paradigm                         |
+| **Best for**               | Rapid dev, OOP teams, complex derived state | Large teams, auditability, strict patterns |
 
 ---
 

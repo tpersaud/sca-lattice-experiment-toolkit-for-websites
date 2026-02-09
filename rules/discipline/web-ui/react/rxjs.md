@@ -2,7 +2,7 @@
 
 When and why to use RxJS in React, rxjs-hooks, Observable integration patterns, and migration relevance.
 
-→ `cs/reactive/streams.md`, `cs/reactive/operators.md`
+→ `lang/javascript/rxjs.md` (framework-agnostic API reference), `cs/reactive/streams.md`, `cs/reactive/operators.md`
 
 ---
 
@@ -21,15 +21,15 @@ React's hooks-first model handles most reactive patterns natively. RxJS is **not
 
 ### ❌ Use Native React Instead
 
-| Need | RxJS | React Native |
-|------|------|-------------|
-| Simple async fetch | `switchMap` + `from` | TanStack Query / `useEffect` + fetch |
-| Debounced input | `debounceTime` | `useDebounce` custom hook |
-| Derived state | `combineLatest` + `map` | `useMemo` |
-| Event handling | `fromEvent` | `onClick` / `addEventListener` in `useEffect` |
-| Loading states | `BehaviorSubject` | `useState` / TanStack Query `isLoading` |
-| Timer | `interval` / `timer` | `setInterval` in `useEffect` |
-| Backpressure | `throttleTime` / `bufferTime` | `useTransition` / `useDeferredValue` |
+| Need               | RxJS                          | React Native                                  |
+| ------------------ | ----------------------------- | --------------------------------------------- |
+| Simple async fetch | `switchMap` + `from`          | TanStack Query / `useEffect` + fetch          |
+| Debounced input    | `debounceTime`                | `useDebounce` custom hook                     |
+| Derived state      | `combineLatest` + `map`       | `useMemo`                                     |
+| Event handling     | `fromEvent`                   | `onClick` / `addEventListener` in `useEffect` |
+| Loading states     | `BehaviorSubject`             | `useState` / TanStack Query `isLoading`       |
+| Timer              | `interval` / `timer`          | `setInterval` in `useEffect`                  |
+| Backpressure       | `throttleTime` / `bufferTime` | `useTransition` / `useDeferredValue`          |
 
 **Rule of thumb:** If you can solve it with hooks alone, do that. Reach for RxJS only when the complexity justifies it.
 
@@ -79,7 +79,7 @@ import { interval, map } from 'rxjs';
 
 function Timer() {
   const seconds = useObservable(
-    () => interval(1000).pipe(map(n => n + 1)),
+    () => interval(1000).pipe(map((n) => n + 1)),
     0, // Initial value
   );
 
@@ -102,12 +102,10 @@ function SearchInput() {
   >(
     (event$) =>
       event$.pipe(
-        map(e => e.target.value),
+        map((e) => e.target.value),
         debounceTime(300),
-        switchMap(query =>
-          query.length > 2
-            ? from(searchApi(query))
-            : of([]),
+        switchMap((query) =>
+          query.length > 2 ? from(searchApi(query)) : of([]),
         ),
       ),
     [], // Initial value
@@ -117,7 +115,9 @@ function SearchInput() {
     <>
       <input onChange={onChange} placeholder="Search..." />
       <ul>
-        {results.map(r => <li key={r.id}>{r.title}</li>)}
+        {results.map((r) => (
+          <li key={r.id}>{r.title}</li>
+        ))}
       </ul>
     </>
   );
@@ -190,8 +190,12 @@ import { BehaviorSubject } from 'rxjs';
 class PriceService {
   private price$ = new BehaviorSubject<number>(0);
 
-  getPrice() { return this.price$.asObservable(); }
-  updatePrice(price: number) { this.price$.next(price); }
+  getPrice() {
+    return this.price$.asObservable();
+  }
+  updatePrice(price: number) {
+    this.price$.next(price);
+  }
 }
 
 // React hook wrapping the service
@@ -222,16 +226,16 @@ function useSearch() {
 
   const results = useObservableState(
     useMemo(
-      () => query$.current.pipe(
-        debounceTime(300),
-        distinctUntilChanged(),
-        switchMap(q => q.length > 2
-          ? from(searchApi(q)).pipe(
-              catchError(() => of([])),
-            )
-          : of([]),
+      () =>
+        query$.current.pipe(
+          debounceTime(300),
+          distinctUntilChanged(),
+          switchMap((q) =>
+            q.length > 2
+              ? from(searchApi(q)).pipe(catchError(() => of([])))
+              : of([]),
+          ),
         ),
-      ),
       [],
     ),
     [],
@@ -249,22 +253,23 @@ function useSearch() {
 function useWebSocket<T>(url: string): T | null {
   const message = useObservableState(
     useMemo(
-      () => new Observable<T>(subscriber => {
-        const ws = new WebSocket(url);
+      () =>
+        new Observable<T>((subscriber) => {
+          const ws = new WebSocket(url);
 
-        ws.onmessage = (event) => {
-          subscriber.next(JSON.parse(event.data));
-        };
+          ws.onmessage = (event) => {
+            subscriber.next(JSON.parse(event.data));
+          };
 
-        ws.onerror = (error) => {
-          subscriber.error(error);
-        };
+          ws.onerror = (error) => {
+            subscriber.error(error);
+          };
 
-        return () => ws.close();
-      }).pipe(
-        retry({ count: 3, delay: 1000 }),
-        share(), // Share single connection across subscribers
-      ),
+          return () => ws.close();
+        }).pipe(
+          retry({ count: 3, delay: 1000 }),
+          share(), // Share single connection across subscribers
+        ),
       [url],
     ),
     null,
@@ -290,23 +295,24 @@ function useDashboardState() {
 
   const state = useObservableState(
     useMemo(
-      () => merge(
-        // Auto-refresh every 30s
-        interval(30_000).pipe(map(() => 'auto-refresh')),
-        // Manual refresh
-        refresh$.current.pipe(map(() => 'manual-refresh')),
-        // User actions
-        userAction$.current,
-      ).pipe(
-        throttleTime(5_000), // Don't refresh more than every 5s
-        switchMap(trigger =>
-          from(fetchDashboard()).pipe(
-            map(data => ({ data, error: null, trigger })),
-            catchError(error => of({ data: null, error, trigger })),
+      () =>
+        merge(
+          // Auto-refresh every 30s
+          interval(30_000).pipe(map(() => 'auto-refresh')),
+          // Manual refresh
+          refresh$.current.pipe(map(() => 'manual-refresh')),
+          // User actions
+          userAction$.current,
+        ).pipe(
+          throttleTime(5_000), // Don't refresh more than every 5s
+          switchMap((trigger) =>
+            from(fetchDashboard()).pipe(
+              map((data) => ({ data, error: null, trigger })),
+              catchError((error) => of({ data: null, error, trigger })),
+            ),
           ),
+          startWith({ data: null, error: null, trigger: 'init' }),
         ),
-        startWith({ data: null, error: null, trigger: 'init' }),
-      ),
       [],
     ),
     { data: null, error: null, trigger: 'init' },
@@ -324,13 +330,13 @@ function useDashboardState() {
 
 ## RxJS + React vs RxJS + Angular
 
-| Aspect | Angular | React |
-|--------|---------|-------|
-| **Integration** | First-class (HttpClient returns Observable) | Third-party (rxjs-hooks) or custom |
-| **Subscription mgmt** | async pipe, takeUntilDestroyed | useEffect cleanup |
-| **DI for services** | Built-in DI | Context or manual instantiation |
-| **Default approach** | RxJS everywhere | Hooks for most things, RxJS for complex streams |
-| **Learning expectation** | Must know RxJS | Optional — most devs don't use it |
+| Aspect                   | Angular                                     | React                                           |
+| ------------------------ | ------------------------------------------- | ----------------------------------------------- |
+| **Integration**          | First-class (HttpClient returns Observable) | Third-party (rxjs-hooks) or custom              |
+| **Subscription mgmt**    | async pipe, takeUntilDestroyed              | useEffect cleanup                               |
+| **DI for services**      | Built-in DI                                 | Context or manual instantiation                 |
+| **Default approach**     | RxJS everywhere                             | Hooks for most things, RxJS for complex streams |
+| **Learning expectation** | Must know RxJS                              | Optional — most devs don't use it               |
 
 ---
 
@@ -344,16 +350,16 @@ When migrating from Angular to React, understanding RxJS patterns helps:
 
 ### Common Angular RxJS → React Mapping
 
-| Angular Pattern | React Equivalent |
-|----------------|-----------------|
-| `HttpClient.get().subscribe()` | `useQuery()` (TanStack Query) |
-| `BehaviorSubject` as store | `useState` or Zustand |
-| `combineLatest` for derived state | `useMemo` with multiple deps |
-| `switchMap` for search | `useDebounce` + `useQuery` (or RxJS if complex) |
-| `async` pipe in template | Direct value in JSX |
-| `takeUntil(destroy$)` | `useEffect` return cleanup |
-| `shareReplay(1)` | TanStack Query cache / Zustand |
-| `Subject.next()` for events | Callback props / Context / Zustand action |
+| Angular Pattern                   | React Equivalent                                |
+| --------------------------------- | ----------------------------------------------- |
+| `HttpClient.get().subscribe()`    | `useQuery()` (TanStack Query)                   |
+| `BehaviorSubject` as store        | `useState` or Zustand                           |
+| `combineLatest` for derived state | `useMemo` with multiple deps                    |
+| `switchMap` for search            | `useDebounce` + `useQuery` (or RxJS if complex) |
+| `async` pipe in template          | Direct value in JSX                             |
+| `takeUntil(destroy$)`             | `useEffect` return cleanup                      |
+| `shareReplay(1)`                  | TanStack Query cache / Zustand                  |
+| `Subject.next()` for events       | Callback props / Context / Zustand action       |
 
 ---
 

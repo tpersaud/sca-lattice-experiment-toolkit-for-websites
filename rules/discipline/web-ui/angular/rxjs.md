@@ -2,20 +2,22 @@
 
 RxJS is Angular 15's **primary reactive tool** — Observables power HttpClient, Router, Forms, and component communication.
 
+→ `lang/javascript/rxjs.md` (framework-agnostic API reference), `lang/javascript/reactive-overview.md`
+
 ---
 
 ## Where Angular Uses RxJS
 
-| API | Returns | Example |
-|-----|---------|---------|
-| `HttpClient` | `Observable<T>` | `http.get<User[]>('/api/users')` |
-| `Router.events` | `Observable<Event>` | Navigation lifecycle |
-| `ActivatedRoute.params` | `Observable<Params>` | Route parameter changes |
-| `ActivatedRoute.queryParams` | `Observable<Params>` | Query string changes |
-| `FormControl.valueChanges` | `Observable<T>` | Form input changes |
-| `FormControl.statusChanges` | `Observable<string>` | Validation status changes |
-| `@Output() EventEmitter` | Extends `Subject` | Child → parent events |
-| `ViewChildren.changes` | `Observable<QueryList>` | Dynamic child changes |
+| API                          | Returns                 | Example                          |
+| ---------------------------- | ----------------------- | -------------------------------- |
+| `HttpClient`                 | `Observable<T>`         | `http.get<User[]>('/api/users')` |
+| `Router.events`              | `Observable<Event>`     | Navigation lifecycle             |
+| `ActivatedRoute.params`      | `Observable<Params>`    | Route parameter changes          |
+| `ActivatedRoute.queryParams` | `Observable<Params>`    | Query string changes             |
+| `FormControl.valueChanges`   | `Observable<T>`         | Form input changes               |
+| `FormControl.statusChanges`  | `Observable<string>`    | Validation status changes        |
+| `@Output() EventEmitter`     | Extends `Subject`       | Child → parent events            |
+| `ViewChildren.changes`       | `Observable<QueryList>` | Dynamic child changes            |
 
 ---
 
@@ -26,8 +28,8 @@ RxJS is Angular 15's **primary reactive tool** — Observables power HttpClient,
 ```typescript
 // Search with autocomplete — cancel previous request when new input arrives
 @Component({
-  template: `<input [formControl]="searchControl">
-             <div *ngFor="let r of results$ | async">{{ r.name }}</div>`
+  template: `<input [formControl]="searchControl" />
+    <div *ngFor="let r of results$ | async">{{ r.name }}</div>`,
 })
 export class SearchComponent {
   searchControl = new FormControl('');
@@ -35,8 +37,8 @@ export class SearchComponent {
   results$ = this.searchControl.valueChanges.pipe(
     debounceTime(300),
     distinctUntilChanged(),
-    filter(q => q.length >= 2),
-    switchMap(query => this.searchService.search(query)),
+    filter((q) => q.length >= 2),
+    switchMap((query) => this.searchService.search(query)),
     // switchMap cancels the previous HTTP request if a new query arrives
   );
 }
@@ -73,20 +75,22 @@ loadUserDetails(ids: string[]): Observable<UserDetail[]> {
 ```typescript
 // Submit button — ignore clicks while request is in flight
 @Component({
-  template: `<button (click)="submit$.next()">Submit</button>`
+  template: `<button (click)="submit$.next()">Submit</button>`,
 })
 export class FormComponent implements OnInit {
   submit$ = new Subject<void>();
 
   ngOnInit(): void {
-    this.submit$.pipe(
-      exhaustMap(() => this.orderService.placeOrder(this.form.value)),
-      // exhaustMap ignores new clicks until the current request completes
-      takeUntil(this.destroy$),
-    ).subscribe({
-      next: result => this.router.navigate(['/orders', result.id]),
-      error: err => this.errorMessage = err.message,
-    });
+    this.submit$
+      .pipe(
+        exhaustMap(() => this.orderService.placeOrder(this.form.value)),
+        // exhaustMap ignores new clicks until the current request completes
+        takeUntil(this.destroy$),
+      )
+      .subscribe({
+        next: (result) => this.router.navigate(['/orders', result.id]),
+        error: (err) => (this.errorMessage = err.message),
+      });
   }
 }
 ```
@@ -105,19 +109,21 @@ export class FormComponent implements OnInit {
       *ngIf="vm$ | async as vm"
       [users]="vm.users"
       [orders]="vm.orders"
-      [stats]="vm.stats">
+      [stats]="vm.stats"
+    >
     </app-dashboard>
-  `
+  `,
 })
 export class DashboardComponent {
   vm$ = combineLatest({
     users: this.userService.getUsers(),
     orders: this.orderService.getOrders(),
     stats: this.analyticsService.getStats(),
-  }).pipe(
+  })
+    .pipe
     // Emits when ALL have emitted at least once,
     // then re-emits when ANY changes
-  );
+    ();
 }
 ```
 
@@ -160,11 +166,11 @@ this.save$.pipe(
       <h1>{{ user.name }}</h1>
       <p>{{ user.email }}</p>
     </div>
-  `
+  `,
 })
 export class UserComponent {
   user$ = this.route.params.pipe(
-    switchMap(params => this.userService.getUser(params['id'])),
+    switchMap((params) => this.userService.getUser(params['id'])),
   );
 }
 ```
@@ -173,22 +179,22 @@ export class UserComponent {
 
 ```typescript
 // When you must subscribe in the component class
-@Component({ /* ... */ })
+@Component({
+  /* ... */
+})
 export class MyComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   ngOnInit(): void {
-    this.someService.data$.pipe(
-      takeUntil(this.destroy$),
-    ).subscribe(data => {
+    this.someService.data$.pipe(takeUntil(this.destroy$)).subscribe((data) => {
       this.processData(data);
     });
 
-    this.anotherService.events$.pipe(
-      takeUntil(this.destroy$),
-    ).subscribe(event => {
-      this.handleEvent(event);
-    });
+    this.anotherService.events$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((event) => {
+        this.handleEvent(event);
+      });
   }
 
   ngOnDestroy(): void {
@@ -202,12 +208,16 @@ export class MyComponent implements OnInit, OnDestroy {
 
 ```typescript
 // Cleaner — no manual Subject needed
-@Component({ /* ... */ })
+@Component({
+  /* ... */
+})
 export class MyComponent {
   constructor() {
-    this.someService.data$.pipe(
-      takeUntilDestroyed(), // Auto-unsubscribes when component is destroyed
-    ).subscribe(data => this.processData(data));
+    this.someService.data$
+      .pipe(
+        takeUntilDestroyed(), // Auto-unsubscribes when component is destroyed
+      )
+      .subscribe((data) => this.processData(data));
   }
 }
 ```
@@ -215,17 +225,15 @@ export class MyComponent {
 ### Subscription Sink (Alternative)
 
 ```typescript
-@Component({ /* ... */ })
+@Component({
+  /* ... */
+})
 export class MyComponent implements OnDestroy {
   private subs = new Subscription();
 
   ngOnInit(): void {
-    this.subs.add(
-      this.service.data$.subscribe(d => this.handle(d))
-    );
-    this.subs.add(
-      this.service.events$.subscribe(e => this.process(e))
-    );
+    this.subs.add(this.service.data$.subscribe((d) => this.handle(d)));
+    this.subs.add(this.service.events$.subscribe((e) => this.process(e)));
   }
 
   ngOnDestroy(): void {
@@ -268,12 +276,12 @@ this.source$.pipe(
 
 ## Subjects: When to Use Which
 
-| Subject Type | Behavior | Use Case |
-|-------------|----------|----------|
-| `Subject` | No replay, multicast | Event bus, action streams |
-| `BehaviorSubject` | Replays last value, requires initial | State containers, current value |
-| `ReplaySubject(n)` | Replays last `n` values | Late subscriber needs history |
-| `AsyncSubject` | Emits only last value on complete | One-shot async result |
+| Subject Type       | Behavior                             | Use Case                        |
+| ------------------ | ------------------------------------ | ------------------------------- |
+| `Subject`          | No replay, multicast                 | Event bus, action streams       |
+| `BehaviorSubject`  | Replays last value, requires initial | State containers, current value |
+| `ReplaySubject(n)` | Replays last `n` values              | Late subscriber needs history   |
+| `AsyncSubject`     | Emits only last value on complete    | One-shot async result           |
 
 ```typescript
 // BehaviorSubject for state
@@ -294,29 +302,29 @@ refresh$ = this.refreshSubject.asObservable();
 ```typescript
 // Reusable operator — log and handle errors
 function withErrorHandling<T>(fallback: T) {
-  return (source: Observable<T>) => source.pipe(
-    retry({ count: 2, delay: 1000 }),
-    catchError(err => {
-      console.error('Stream error:', err);
-      return of(fallback);
-    }),
-  );
+  return (source: Observable<T>) =>
+    source.pipe(
+      retry({ count: 2, delay: 1000 }),
+      catchError((err) => {
+        console.error('Stream error:', err);
+        return of(fallback);
+      }),
+    );
 }
 
 // Usage
-this.http.get<User[]>('/api/users').pipe(
-  withErrorHandling([]),
-);
+this.http.get<User[]>('/api/users').pipe(withErrorHandling([]));
 
 // Reusable operator — debug logging
 function debug<T>(tag: string) {
-  return (source: Observable<T>) => source.pipe(
-    tap({
-      next: val => console.log(`[${tag}] next:`, val),
-      error: err => console.error(`[${tag}] error:`, err),
-      complete: () => console.log(`[${tag}] complete`),
-    }),
-  );
+  return (source: Observable<T>) =>
+    source.pipe(
+      tap({
+        next: (val) => console.log(`[${tag}] next:`, val),
+        error: (err) => console.error(`[${tag}] error:`, err),
+        complete: () => console.log(`[${tag}] complete`),
+      }),
+    );
 }
 ```
 
