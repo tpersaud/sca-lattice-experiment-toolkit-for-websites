@@ -22,10 +22,11 @@ This discipline covers everything needed to build accessible, performant, SEO-fr
 
 ### Framework Subdisciplines
 
-| Directory  | Purpose                                   |
-| ---------- | ----------------------------------------- |
-| `angular/` | Angular 15–19+ rules, patterns, playbooks |
-| `react/`   | React 19 rules, hooks-first, playbooks    |
+| Directory    | Purpose                                            |
+| ------------ | -------------------------------------------------- |
+| `angular/`   | Angular 15–19+ rules, patterns, playbooks          |
+| `react/`     | React 19 rules, hooks-first, playbooks             |
+| `migration/` | Framework migration theory, coexistence, playbooks |
 
 ## Load Order
 
