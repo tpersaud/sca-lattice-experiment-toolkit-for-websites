@@ -25,6 +25,7 @@ This discipline covers everything needed to build accessible, performant, SEO-fr
 | Directory  | Purpose                                   |
 | ---------- | ----------------------------------------- |
 | `angular/` | Angular 15–19+ rules, patterns, playbooks |
+| `react/`   | React 19 rules, hooks-first, playbooks    |
 
 ## Load Order
 

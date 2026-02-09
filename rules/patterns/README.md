@@ -14,37 +14,46 @@ Design patterns are **proven templates** for solving recurring design challenges
 
 Control object creation mechanisms.
 
-| Pattern | Purpose | JS/TS Use Case |
-|---------|---------|----------------|
-| Factory | Create objects without specifying class | Component factories, API clients |
-| Abstract Factory | Create families of related objects | Theme systems, platform adapters |
-| Builder | Construct complex objects step by step | Query builders, config objects |
-| Singleton | Ensure single instance | App config, logging, caches |
-| Prototype | Clone existing objects | State snapshots, deep copies |
+| Pattern          | Purpose                                 | JS/TS Use Case                   |
+| ---------------- | --------------------------------------- | -------------------------------- |
+| Factory          | Create objects without specifying class | Component factories, API clients |
+| Abstract Factory | Create families of related objects      | Theme systems, platform adapters |
+| Builder          | Construct complex objects step by step  | Query builders, config objects   |
+| Singleton        | Ensure single instance                  | App config, logging, caches      |
+| Prototype        | Clone existing objects                  | State snapshots, deep copies     |
 
 ### Structural Patterns
 
 Compose objects into larger structures.
 
-| Pattern | Purpose | JS/TS Use Case |
-|---------|---------|----------------|
-| Adapter | Convert interface to another | API wrappers, legacy integration |
-| Decorator | Add behavior dynamically | HOCs, middleware, logging |
-| Facade | Simplify complex subsystem | SDK wrappers, service layers |
-| Proxy | Control access to object | Lazy loading, caching, validation |
-| Composite | Tree structures | UI components, file systems |
+| Pattern   | Purpose                      | JS/TS Use Case                    |
+| --------- | ---------------------------- | --------------------------------- |
+| Adapter   | Convert interface to another | API wrappers, legacy integration  |
+| Decorator | Add behavior dynamically     | HOCs, middleware, logging         |
+| Facade    | Simplify complex subsystem   | SDK wrappers, service layers      |
+| Proxy     | Control access to object     | Lazy loading, caching, validation |
+| Composite | Tree structures              | UI components, file systems       |
 
 ### Behavioral Patterns
 
 Define object communication.
 
-| Pattern | Purpose | JS/TS Use Case |
-|---------|---------|----------------|
-| Observer | Notify dependents of changes | Event emitters, React state |
-| Strategy | Interchangeable algorithms | Validators, formatters, sorters |
-| Command | Encapsulate actions | Undo/redo, task queues |
-| State | Behavior based on state | UI states, workflows |
-| Iterator | Sequential access | Custom collections, pagination |
+| Pattern  | Purpose                      | JS/TS Use Case                  |
+| -------- | ---------------------------- | ------------------------------- |
+| Observer | Notify dependents of changes | Event emitters, React state     |
+| Strategy | Interchangeable algorithms   | Validators, formatters, sorters |
+| Command  | Encapsulate actions          | Undo/redo, task queues          |
+| State    | Behavior based on state      | UI states, workflows            |
+| Iterator | Sequential access            | Custom collections, pagination  |
+
+### Functional Patterns
+
+Patterns rooted in functional and reactive programming.
+
+| Pattern    | Purpose                                     | JS/TS Use Case                                             |
+| ---------- | ------------------------------------------- | ---------------------------------------------------------- |
+| Middleware | Chain handlers for cross-cutting concerns   | Express middleware, Redux middleware, Angular interceptors |
+| Pub/Sub    | Decouple producers and consumers via broker | Event buses, RxJS Subjects, NgRx actions, custom hooks     |
 
 ---
 
@@ -97,12 +106,15 @@ patterns/
 │   ├── facade.md
 │   ├── proxy.md
 │   └── composite.md
-└── behavioral/
-    ├── observer.md
-    ├── strategy.md
-    ├── command.md
-    ├── state.md
-    └── iterator.md
+├── behavioral/
+│   ├── observer.md
+│   ├── strategy.md
+│   ├── command.md
+│   ├── state.md
+│   └── iterator.md
+└── functional/
+    ├── middleware.md
+    └── pub-sub.md
 ```
 
 ---
@@ -114,7 +126,11 @@ patterns/
 const button = createButton('primary');
 
 // Builder — Fluent construction
-const query = new QueryBuilder().select('*').from('users').where('active').build();
+const query = new QueryBuilder()
+  .select('*')
+  .from('users')
+  .where('active')
+  .build();
 
 // Singleton — Single instance
 const config = AppConfig.getInstance();
@@ -127,6 +143,12 @@ validator.setStrategy(new EmailValidator());
 
 // Decorator — Wrap behavior
 const logger = withLogging(service);
+
+// Middleware — Pipeline chain
+app.use(auth).use(logging).use(handler);
+
+// Pub/Sub — Decoupled events
+eventBus.emit('user:login', { userId });
 ```
 
 ---
