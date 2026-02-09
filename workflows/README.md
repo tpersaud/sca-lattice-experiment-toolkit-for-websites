@@ -28,13 +28,13 @@ Workflows are the starting point for any project. They specify:
 | `angular-internal.md` | Internal Angular apps      | Core + web-ui + Angular discipline      |
 | `angular-public.md`   | Public Angular apps        | + SSR + SEO + stricter security         |
 | `angular-business.md` | Enterprise Angular apps    | + stage gates + QA + compliance         |
+| `react-internal.md`   | Internal React apps        | Core + web-ui + React discipline        |
+| `react-public.md`     | Public React apps          | + SSR/SSG + SEO + stricter security     |
+| `react-business.md`   | Enterprise React apps      | + stage gates + QA + compliance         |
 | `agentic.md`          | AI-assisted development    | Guidelines for AI coding tools          |
 
 ## Future Workflows
 
-- `react-internal.md` — Internal React applications
-- `react-public.md` — Public React applications
-- `react-business.md` — Enterprise React applications
 - `react-native.md` — React Native mobile apps
 - `api-prod.md` — Production APIs
 

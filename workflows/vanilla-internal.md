@@ -301,8 +301,8 @@ When building a **vanilla** (no-framework) website, build in this sequence — d
 
 > **Scope note:** These rules apply to vanilla HTML/CSS/JS projects only.
 > Framework-based projects (React, Vue, Svelte, etc.) use JS/TS-driven
-> rendering by design — that is correct for those workflows. Future
-> `react-web.md` and similar workflows will have their own build-order rules.
+> rendering by design — that is correct for those workflows. See
+> `react-internal.md` and `angular-internal.md` for framework-specific build-order rules.
 
 ---
 
